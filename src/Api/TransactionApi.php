@@ -74,7 +74,13 @@ class TransactionApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
+        'transactionIndex' => [
+            'application/json',
+        ],
         'transactionRegister' => [
+            'application/json',
+        ],
+        'transactionShow' => [
             'application/json',
         ],
     ];
@@ -123,6 +129,401 @@ class TransactionApi
     public function getConfig()
     {
         return $this->config;
+    }
+
+    /**
+     * Operation transactionIndex
+     *
+     * Register a new transaction, its journal entries and an optional invoice
+     *
+     * @param  int|null $page page (optional)
+     * @param  int|null $per_page per_page (optional)
+     * @param  string|null $search search (optional)
+     * @param  \DateTime|null $date_from date_from (optional)
+     * @param  \DateTime|null $date_to date_to (optional)
+     * @param  string[]|null $ledger_codes ledger_codes (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['transactionIndex'] to see the possible values for this operation
+     *
+     * @throws \Book2000\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Book2000\ApiClient\Model\TransactionIndex200Response|\Book2000\ApiClient\Model\InlineObject|\Book2000\ApiClient\Model\InlineObject1
+     */
+    public function transactionIndex($page = null, $per_page = null, $search = null, $date_from = null, $date_to = null, $ledger_codes = null, string $contentType = self::contentTypes['transactionIndex'][0])
+    {
+        list($response) = $this->transactionIndexWithHttpInfo($page, $per_page, $search, $date_from, $date_to, $ledger_codes, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation transactionIndexWithHttpInfo
+     *
+     * Register a new transaction, its journal entries and an optional invoice
+     *
+     * @param  int|null $page (optional)
+     * @param  int|null $per_page (optional)
+     * @param  string|null $search (optional)
+     * @param  \DateTime|null $date_from (optional)
+     * @param  \DateTime|null $date_to (optional)
+     * @param  string[]|null $ledger_codes (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['transactionIndex'] to see the possible values for this operation
+     *
+     * @throws \Book2000\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Book2000\ApiClient\Model\TransactionIndex200Response|\Book2000\ApiClient\Model\InlineObject|\Book2000\ApiClient\Model\InlineObject1, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function transactionIndexWithHttpInfo($page = null, $per_page = null, $search = null, $date_from = null, $date_to = null, $ledger_codes = null, string $contentType = self::contentTypes['transactionIndex'][0])
+    {
+        $request = $this->transactionIndexRequest($page, $per_page, $search, $date_from, $date_to, $ledger_codes, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse ? $eResponse->getHeaders() : null,
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Book2000\ApiClient\Model\TransactionIndex200Response',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Book2000\ApiClient\Model\InlineObject',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Book2000\ApiClient\Model\InlineObject1',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Book2000\ApiClient\Model\TransactionIndex200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Book2000\ApiClient\Model\TransactionIndex200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Book2000\ApiClient\Model\InlineObject',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Book2000\ApiClient\Model\InlineObject1',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation transactionIndexAsync
+     *
+     * Register a new transaction, its journal entries and an optional invoice
+     *
+     * @param  int|null $page (optional)
+     * @param  int|null $per_page (optional)
+     * @param  string|null $search (optional)
+     * @param  \DateTime|null $date_from (optional)
+     * @param  \DateTime|null $date_to (optional)
+     * @param  string[]|null $ledger_codes (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['transactionIndex'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function transactionIndexAsync($page = null, $per_page = null, $search = null, $date_from = null, $date_to = null, $ledger_codes = null, string $contentType = self::contentTypes['transactionIndex'][0])
+    {
+        return $this->transactionIndexAsyncWithHttpInfo($page, $per_page, $search, $date_from, $date_to, $ledger_codes, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation transactionIndexAsyncWithHttpInfo
+     *
+     * Register a new transaction, its journal entries and an optional invoice
+     *
+     * @param  int|null $page (optional)
+     * @param  int|null $per_page (optional)
+     * @param  string|null $search (optional)
+     * @param  \DateTime|null $date_from (optional)
+     * @param  \DateTime|null $date_to (optional)
+     * @param  string[]|null $ledger_codes (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['transactionIndex'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function transactionIndexAsyncWithHttpInfo($page = null, $per_page = null, $search = null, $date_from = null, $date_to = null, $ledger_codes = null, string $contentType = self::contentTypes['transactionIndex'][0])
+    {
+        $returnType = '\Book2000\ApiClient\Model\TransactionIndex200Response';
+        $request = $this->transactionIndexRequest($page, $per_page, $search, $date_from, $date_to, $ledger_codes, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'transactionIndex'
+     *
+     * @param  int|null $page (optional)
+     * @param  int|null $per_page (optional)
+     * @param  string|null $search (optional)
+     * @param  \DateTime|null $date_from (optional)
+     * @param  \DateTime|null $date_to (optional)
+     * @param  string[]|null $ledger_codes (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['transactionIndex'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function transactionIndexRequest($page = null, $per_page = null, $search = null, $date_from = null, $date_to = null, $ledger_codes = null, string $contentType = self::contentTypes['transactionIndex'][0])
+    {
+
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling TransactionApi.transactionIndex, must be bigger than or equal to 1.');
+        }
+        
+        if ($per_page !== null && $per_page > 100) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling TransactionApi.transactionIndex, must be smaller than or equal to 100.');
+        }
+        if ($per_page !== null && $per_page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling TransactionApi.transactionIndex, must be bigger than or equal to 1.');
+        }
+        
+        if ($search !== null && strlen($search) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$search" when calling TransactionApi.transactionIndex, must be smaller than or equal to 255.');
+        }
+        
+
+
+
+
+        $resourcePath = '/transactions';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $per_page,
+            'per_page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $search,
+            'search', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $date_from,
+            'date_from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $date_to,
+            'date_to', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $ledger_codes,
+            'ledger_codes[]', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
     }
 
     /**
@@ -449,6 +850,311 @@ class TransactionApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation transactionShow
+     *
+     * @param  string $transaction The transaction UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['transactionShow'] to see the possible values for this operation
+     *
+     * @throws \Book2000\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Book2000\ApiClient\Model\TransactionShow200Response|\Book2000\ApiClient\Model\InlineObject1|\Book2000\ApiClient\Model\InlineObject1
+     */
+    public function transactionShow($transaction, string $contentType = self::contentTypes['transactionShow'][0])
+    {
+        list($response) = $this->transactionShowWithHttpInfo($transaction, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation transactionShowWithHttpInfo
+     *
+     * @param  string $transaction The transaction UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['transactionShow'] to see the possible values for this operation
+     *
+     * @throws \Book2000\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Book2000\ApiClient\Model\TransactionShow200Response|\Book2000\ApiClient\Model\InlineObject1|\Book2000\ApiClient\Model\InlineObject1, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function transactionShowWithHttpInfo($transaction, string $contentType = self::contentTypes['transactionShow'][0])
+    {
+        $request = $this->transactionShowRequest($transaction, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse ? $eResponse->getHeaders() : null,
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Book2000\ApiClient\Model\TransactionShow200Response',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Book2000\ApiClient\Model\InlineObject1',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Book2000\ApiClient\Model\InlineObject1',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Book2000\ApiClient\Model\TransactionShow200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Book2000\ApiClient\Model\TransactionShow200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Book2000\ApiClient\Model\InlineObject1',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Book2000\ApiClient\Model\InlineObject1',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation transactionShowAsync
+     *
+     * @param  string $transaction The transaction UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['transactionShow'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function transactionShowAsync($transaction, string $contentType = self::contentTypes['transactionShow'][0])
+    {
+        return $this->transactionShowAsyncWithHttpInfo($transaction, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation transactionShowAsyncWithHttpInfo
+     *
+     * @param  string $transaction The transaction UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['transactionShow'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function transactionShowAsyncWithHttpInfo($transaction, string $contentType = self::contentTypes['transactionShow'][0])
+    {
+        $returnType = '\Book2000\ApiClient\Model\TransactionShow200Response';
+        $request = $this->transactionShowRequest($transaction, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'transactionShow'
+     *
+     * @param  string $transaction The transaction UUID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['transactionShow'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function transactionShowRequest($transaction, string $contentType = self::contentTypes['transactionShow'][0])
+    {
+
+        // verify the required parameter 'transaction' is set
+        if ($transaction === null || (is_array($transaction) && count($transaction) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $transaction when calling transactionShow'
+            );
+        }
+
+
+        $resourcePath = '/transactions/{transaction}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($transaction !== null) {
+            $resourcePath = str_replace(
+                '{transaction}',
+                ObjectSerializer::toPathValue($transaction),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

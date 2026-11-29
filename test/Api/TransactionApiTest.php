@@ -72,12 +72,36 @@ class TransactionApiTest extends TestCase
     }
 
     /**
+     * Test case for transactionIndex
+     *
+     * Register a new transaction, its journal entries and an optional invoice.
+     *
+     */
+    public function testTransactionIndex()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for transactionRegister
      *
      * Register a new transaction, its journal entries and an optional invoice.
      *
      */
     public function testTransactionRegister()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for transactionShow
+     *
+     * .
+     *
+     */
+    public function testTransactionShow()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

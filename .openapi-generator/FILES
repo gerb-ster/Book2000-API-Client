@@ -38,6 +38,8 @@ docs/Model/SalesRegister200ResponseData.md
 docs/Model/SalesRegister500Response.md
 docs/Model/SalesReturn200Response.md
 docs/Model/SalesReturn500Response.md
+docs/Model/TransactionIndex200Response.md
+docs/Model/TransactionIndex200ResponseData.md
 docs/Model/TransactionRegister200Response.md
 docs/Model/TransactionRegister200ResponseData.md
 docs/Model/TransactionRegister500Response.md
@@ -47,6 +49,11 @@ docs/Model/TransactionRegisterRequestInvoiceAttachmentsInner.md
 docs/Model/TransactionRegisterRequestInvoiceContact.md
 docs/Model/TransactionRegisterRequestInvoiceItemsInner.md
 docs/Model/TransactionRegisterRequestJournalEntriesInner.md
+docs/Model/TransactionShow200Response.md
+docs/Model/TransactionShow200ResponseData.md
+docs/Model/TransactionShow200ResponseDataJournalEntriesInner.md
+docs/Model/TransactionShow200ResponseDataJournalEntriesInnerLedger.md
+docs/Model/TransactionShow200ResponseDataSource.md
 git_push.sh
 phpunit.xml.dist
 src/Api/AuthenticateApi.php
@@ -88,6 +95,8 @@ src/Model/SalesRegister200ResponseData.php
 src/Model/SalesRegister500Response.php
 src/Model/SalesReturn200Response.php
 src/Model/SalesReturn500Response.php
+src/Model/TransactionIndex200Response.php
+src/Model/TransactionIndex200ResponseData.php
 src/Model/TransactionRegister200Response.php
 src/Model/TransactionRegister200ResponseData.php
 src/Model/TransactionRegister500Response.php
@@ -97,6 +106,11 @@ src/Model/TransactionRegisterRequestInvoiceAttachmentsInner.php
 src/Model/TransactionRegisterRequestInvoiceContact.php
 src/Model/TransactionRegisterRequestInvoiceItemsInner.php
 src/Model/TransactionRegisterRequestJournalEntriesInner.php
+src/Model/TransactionShow200Response.php
+src/Model/TransactionShow200ResponseData.php
+src/Model/TransactionShow200ResponseDataJournalEntriesInner.php
+src/Model/TransactionShow200ResponseDataJournalEntriesInnerLedger.php
+src/Model/TransactionShow200ResponseDataSource.php
 src/ObjectSerializer.php
 test/Api/AuthenticateApiTest.php
 test/Api/BalanceApiTest.php
@@ -132,6 +146,8 @@ test/Model/SalesRegister200ResponseTest.php
 test/Model/SalesRegister500ResponseTest.php
 test/Model/SalesReturn200ResponseTest.php
 test/Model/SalesReturn500ResponseTest.php
+test/Model/TransactionIndex200ResponseDataTest.php
+test/Model/TransactionIndex200ResponseTest.php
 test/Model/TransactionRegister200ResponseDataTest.php
 test/Model/TransactionRegister200ResponseTest.php
 test/Model/TransactionRegister500ResponseTest.php
@@ -141,3 +157,8 @@ test/Model/TransactionRegisterRequestInvoiceItemsInnerTest.php
 test/Model/TransactionRegisterRequestInvoiceTest.php
 test/Model/TransactionRegisterRequestJournalEntriesInnerTest.php
 test/Model/TransactionRegisterRequestTest.php
+test/Model/TransactionShow200ResponseDataJournalEntriesInnerLedgerTest.php
+test/Model/TransactionShow200ResponseDataJournalEntriesInnerTest.php
+test/Model/TransactionShow200ResponseDataSourceTest.php
+test/Model/TransactionShow200ResponseDataTest.php
+test/Model/TransactionShow200ResponseTest.php
