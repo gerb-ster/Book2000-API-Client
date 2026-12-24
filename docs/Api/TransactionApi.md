@@ -6,7 +6,7 @@ All URIs are relative to http://book2000.ootw.development/api, except if the ope
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**transactionIndex()**](TransactionApi.md#transactionIndex) | **GET** /transactions | List transactions with filters and pagination |
+| [**transactionIndex()**](TransactionApi.md#transactionIndex) | **GET** /transactions | List transactions with pagination, booking-date and ledger filters, and journal-entry summaries |
 | [**transactionRegister()**](TransactionApi.md#transactionRegister) | **POST** /transactions/register | Register a transaction, its balanced journal entries and an optional invoice |
 | [**transactionShow()**](TransactionApi.md#transactionShow) | **GET** /transactions/{transaction} | Return a transaction with its journal entries and source reference |
 
@@ -17,9 +17,7 @@ All URIs are relative to http://book2000.ootw.development/api, except if the ope
 transactionIndex($page, $per_page, $search, $date_from, $date_to, $ledger_codes, $sort_by): \Book2000\ApiClient\Model\TransactionIndex200Response
 ```
 
-List transactions with filters and pagination
-
-Apply sortBy rules in their supplied order, using the same key and order pairs as the web table. The default order is newest booking date first.
+List transactions with pagination, booking-date and ledger filters, and journal-entry summaries
 
 ### Example
 

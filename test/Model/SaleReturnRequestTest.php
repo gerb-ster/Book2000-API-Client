@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * SaleReturnRequestTest Class Doc Comment
  *
  * @category    Class
- * @description Class RegisterRequest
+ * @description Validate a platform credit note and any refunded platform fee in cents.
  * @package     Book2000\ApiClient
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -74,6 +74,15 @@ class SaleReturnRequestTest extends TestCase
      * Test "SaleReturnRequest"
      */
     public function testSaleReturnRequest()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "external_reference"
+     */
+    public function testPropertyExternalReference()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

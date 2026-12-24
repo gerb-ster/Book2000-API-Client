@@ -80,6 +80,15 @@ class PurchaseObligationStoreRequestTest extends TestCase
     }
 
     /**
+     * Test attribute "key"
+     */
+    public function testPropertyKey()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "external_reference"
      */
     public function testPropertyExternalReference()

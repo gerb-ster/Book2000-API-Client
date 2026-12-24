@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**key** | **string** |  |
 **external_reference** | **string** |  | [optional]
 **description** | **string** |  |
 **total_cents** | **int** |  |

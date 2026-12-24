@@ -74,7 +74,7 @@ class SalesApiTest extends TestCase
     /**
      * Test case for salesRegister
      *
-     * Register a sale.
+     * Register a sale and return the invoice identifier and number.
      *
      */
     public function testSalesRegister()
@@ -86,7 +86,7 @@ class SalesApiTest extends TestCase
     /**
      * Test case for salesReturn
      *
-     * .
+     * Register a sales return and return the credit note identifier and number.
      *
      */
     public function testSalesReturn()

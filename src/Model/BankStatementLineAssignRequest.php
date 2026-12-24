@@ -49,7 +49,7 @@ class BankStatementLineAssignRequest implements ModelInterface, ArrayAccess, \Js
      *
      * @var string
      */
-    protected static $openAPIModelName = 'bankStatementLine_assign_request';
+    protected static $openAPIModelName = 'BankStatementLineAssignRequest';
 
     /**
      * Array of property to type mappings. Used for (de)serialization

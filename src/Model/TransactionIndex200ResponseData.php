@@ -57,11 +57,11 @@ class TransactionIndex200ResponseData implements ModelInterface, ArrayAccess, \J
      * @var string[]
      */
     protected static $openAPITypes = [
-        'items' => '\Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsInner[]',
-        'page' => 'int',
-        'per_page' => 'int',
-        'total' => 'int',
-        'last_page' => 'int'
+        'items' => '\Book2000\ApiClient\Model\TransactionIndex200ResponseDataItems',
+        'page' => '\Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsAnyOfInnerInvoiceTotalCents',
+        'per_page' => '\Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsAnyOfInnerInvoiceTotalCents',
+        'total' => '\Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsAnyOfInnerInvoiceTotalCents',
+        'last_page' => '\Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsAnyOfInnerInvoiceTotalCents'
     ];
 
     /**
@@ -335,7 +335,7 @@ class TransactionIndex200ResponseData implements ModelInterface, ArrayAccess, \J
     /**
      * Gets items
      *
-     * @return \Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsInner[]
+     * @return \Book2000\ApiClient\Model\TransactionIndex200ResponseDataItems
      */
     public function getItems()
     {
@@ -345,7 +345,7 @@ class TransactionIndex200ResponseData implements ModelInterface, ArrayAccess, \J
     /**
      * Sets items
      *
-     * @param \Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsInner[] $items items
+     * @param \Book2000\ApiClient\Model\TransactionIndex200ResponseDataItems $items items
      *
      * @return self
      */
@@ -362,7 +362,7 @@ class TransactionIndex200ResponseData implements ModelInterface, ArrayAccess, \J
     /**
      * Gets page
      *
-     * @return int
+     * @return \Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsAnyOfInnerInvoiceTotalCents
      */
     public function getPage()
     {
@@ -372,7 +372,7 @@ class TransactionIndex200ResponseData implements ModelInterface, ArrayAccess, \J
     /**
      * Sets page
      *
-     * @param int $page page
+     * @param \Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsAnyOfInnerInvoiceTotalCents $page page
      *
      * @return self
      */
@@ -389,7 +389,7 @@ class TransactionIndex200ResponseData implements ModelInterface, ArrayAccess, \J
     /**
      * Gets per_page
      *
-     * @return int
+     * @return \Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsAnyOfInnerInvoiceTotalCents
      */
     public function getPerPage()
     {
@@ -399,7 +399,7 @@ class TransactionIndex200ResponseData implements ModelInterface, ArrayAccess, \J
     /**
      * Sets per_page
      *
-     * @param int $per_page per_page
+     * @param \Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsAnyOfInnerInvoiceTotalCents $per_page per_page
      *
      * @return self
      */
@@ -416,7 +416,7 @@ class TransactionIndex200ResponseData implements ModelInterface, ArrayAccess, \J
     /**
      * Gets total
      *
-     * @return int
+     * @return \Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsAnyOfInnerInvoiceTotalCents
      */
     public function getTotal()
     {
@@ -426,7 +426,7 @@ class TransactionIndex200ResponseData implements ModelInterface, ArrayAccess, \J
     /**
      * Sets total
      *
-     * @param int $total total
+     * @param \Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsAnyOfInnerInvoiceTotalCents $total total
      *
      * @return self
      */
@@ -443,7 +443,7 @@ class TransactionIndex200ResponseData implements ModelInterface, ArrayAccess, \J
     /**
      * Gets last_page
      *
-     * @return int
+     * @return \Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsAnyOfInnerInvoiceTotalCents
      */
     public function getLastPage()
     {
@@ -453,7 +453,7 @@ class TransactionIndex200ResponseData implements ModelInterface, ArrayAccess, \J
     /**
      * Sets last_page
      *
-     * @param int $last_page last_page
+     * @param \Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsAnyOfInnerInvoiceTotalCents $last_page last_page
      *
      * @return self
      */

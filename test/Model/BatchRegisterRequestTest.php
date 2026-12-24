@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * BatchRegisterRequestTest Class Doc Comment
  *
  * @category    Class
- * @description Class RegisterRequest
+ * @description Validate a bulk purchase, including the total in euros and its payment method.
  * @package     Book2000\ApiClient
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -74,6 +74,15 @@ class BatchRegisterRequestTest extends TestCase
      * Test "BatchRegisterRequest"
      */
     public function testBatchRegisterRequest()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "external_reference"
+     */
+    public function testPropertyExternalReference()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

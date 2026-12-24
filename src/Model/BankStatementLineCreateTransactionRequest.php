@@ -49,7 +49,7 @@ class BankStatementLineCreateTransactionRequest implements ModelInterface, Array
      *
      * @var string
      */
-    protected static $openAPIModelName = 'bankStatementLine_createTransaction_request';
+    protected static $openAPIModelName = 'BankStatementLineCreateTransactionRequest';
 
     /**
      * Array of property to type mappings. Used for (de)serialization

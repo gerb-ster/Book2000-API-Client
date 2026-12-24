@@ -74,7 +74,7 @@ class BalanceApiTest extends TestCase
     /**
      * Test case for balanceAudit
      *
-     * .
+     * Return the global balance check and transactions with nonzero journal totals.
      *
      */
     public function testBalanceAudit()

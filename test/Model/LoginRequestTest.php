@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * LoginRequestTest Class Doc Comment
  *
  * @category    Class
- * @description Class LoginRequest
+ * @description Validate API credentials before a Sanctum token is issued.
  * @package     Book2000\ApiClient
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

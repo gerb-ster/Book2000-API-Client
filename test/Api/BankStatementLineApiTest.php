@@ -84,30 +84,6 @@ class BankStatementLineApiTest extends TestCase
     }
 
     /**
-     * Test case for bankStatementLineBulkChangeStatus
-     *
-     * Change the status of up to 100 selected bank lines atomically.
-     *
-     */
-    public function testBankStatementLineBulkChangeStatus()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test case for bankStatementLineBulkCreateTransactions
-     *
-     * Create a transaction for each selected bank line atomically using one template.
-     *
-     */
-    public function testBankStatementLineBulkCreateTransactions()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test case for bankStatementLineCreateTransaction
      *
      * Post a new transaction using the selected template and the bank line’s amount and booking date.
@@ -122,7 +98,7 @@ class BankStatementLineApiTest extends TestCase
     /**
      * Test case for bankStatementLineIndex
      *
-     * List bank lines by booking date and ID, optionally filtered by transaction UUID.
+     * List bank lines with optional filters and ordered sort rules, defaulting to newest first.
      *
      */
     public function testBankStatementLineIndex()

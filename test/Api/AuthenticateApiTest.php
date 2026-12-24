@@ -74,7 +74,7 @@ class AuthenticateApiTest extends TestCase
     /**
      * Test case for authenticateLogin
      *
-     * .
+     * Validate the supplied credentials and return a Sanctum token on success.
      *
      */
     public function testAuthenticateLogin()
@@ -86,7 +86,7 @@ class AuthenticateApiTest extends TestCase
     /**
      * Test case for authenticateLogout
      *
-     * .
+     * Log out through the current authentication guard.
      *
      */
     public function testAuthenticateLogout()

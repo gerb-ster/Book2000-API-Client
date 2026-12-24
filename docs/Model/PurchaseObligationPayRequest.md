@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**key** | **string** |  |
 **amount_cents** | **int** |  |
 **payment_date** | **\DateTime** |  |
 **payment_method** | **string** |  |

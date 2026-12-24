@@ -61,7 +61,7 @@ class TransactionShow200ResponseDataJournalEntriesInner implements ModelInterfac
         'number' => 'string',
         'amount_cents' => 'int',
         'vat_box' => 'string',
-        'ledger' => '\Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsInnerJournalEntriesInnerLedger'
+        'ledger' => '\Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsAnyOfInnerJournalEntriesAnyOfInnerLedger'
     ];
 
     /**
@@ -450,7 +450,7 @@ class TransactionShow200ResponseDataJournalEntriesInner implements ModelInterfac
     /**
      * Gets ledger
      *
-     * @return \Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsInnerJournalEntriesInnerLedger
+     * @return \Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsAnyOfInnerJournalEntriesAnyOfInnerLedger
      */
     public function getLedger()
     {
@@ -460,7 +460,7 @@ class TransactionShow200ResponseDataJournalEntriesInner implements ModelInterfac
     /**
      * Sets ledger
      *
-     * @param \Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsInnerJournalEntriesInnerLedger $ledger ledger
+     * @param \Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsAnyOfInnerJournalEntriesAnyOfInnerLedger $ledger ledger
      *
      * @return self
      */

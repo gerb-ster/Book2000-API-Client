@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * TransactionRegisterRequestTest Class Doc Comment
  *
  * @category    Class
- * @description Class TransactionRegisterRequest
+ * @description Validate a manual booking with signed journal entries and optional invoice data.
  * @package     Book2000\ApiClient
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -74,6 +74,15 @@ class TransactionRegisterRequestTest extends TestCase
      * Test "TransactionRegisterRequest"
      */
     public function testTransactionRegisterRequest()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "external_reference"
+     */
+    public function testPropertyExternalReference()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

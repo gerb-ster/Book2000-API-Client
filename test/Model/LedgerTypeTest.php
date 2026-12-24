@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * LedgerTypeTest Class Doc Comment
  *
  * @category    Class
- * @description LedgerType
+ * @description Normal debit or credit balance of a ledger.
  * @package     Book2000\ApiClient
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

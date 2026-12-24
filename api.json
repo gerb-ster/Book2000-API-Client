@@ -6,7 +6,7 @@
     },
     "servers": [
         {
-            "url": "http://book2000.ootw.development/api"
+            "url": "http:\/\/book2000.ootw.development\/api"
         }
     ],
     "security": [
@@ -15,7 +15,7 @@
         }
     ],
     "paths": {
-        "/auth/login": {
+        "\/auth\/login": {
             "post": {
                 "operationId": "authenticate.login",
                 "summary": "Validate the supplied credentials and return a Sanctum token on success",
@@ -25,9 +25,9 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application/json": {
+                        "application\/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/LoginRequest"
+                                "$ref": "#\/components\/schemas\/LoginRequest"
                             }
                         }
                     }
@@ -36,7 +36,7 @@
                     "401": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -72,7 +72,7 @@
                     "200": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -97,13 +97,13 @@
                         }
                     },
                     "422": {
-                        "$ref": "#/components/responses/ValidationException"
+                        "$ref": "#\/components\/responses\/ValidationException"
                     }
                 },
                 "security": []
             }
         },
-        "/auth/logout": {
+        "\/auth\/logout": {
             "get": {
                 "operationId": "authenticate.logout",
                 "summary": "Log out through the current authentication guard",
@@ -114,7 +114,7 @@
                     "200": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object"
                                 }
@@ -122,12 +122,12 @@
                         }
                     },
                     "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
+                        "$ref": "#\/components\/responses\/AuthenticationException"
                     }
                 }
             }
         },
-        "/balance/audit": {
+        "\/balance\/audit": {
             "post": {
                 "operationId": "balance.audit",
                 "summary": "Return the global balance check and transactions with nonzero journal totals",
@@ -138,7 +138,7 @@
                     "200": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -213,12 +213,12 @@
                         }
                     },
                     "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
+                        "$ref": "#\/components\/responses\/AuthenticationException"
                     }
                 }
             }
         },
-        "/bank-statements": {
+        "\/bank-statements": {
             "post": {
                 "operationId": "bankStatement.store",
                 "summary": "Import a CAMT file and return the metadata for each statement in the file",
@@ -228,9 +228,9 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "multipart/form-data": {
+                        "multipart\/form-data": {
                             "schema": {
-                                "$ref": "#/components/schemas/UploadRequest"
+                                "$ref": "#\/components\/schemas\/BankStatementStoreRequest"
                             }
                         }
                     }
@@ -239,7 +239,7 @@
                     "200": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -301,442 +301,18 @@
                         }
                     },
                     "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
+                        "$ref": "#\/components\/responses\/AuthenticationException"
                     },
                     "422": {
-                        "$ref": "#/components/responses/ValidationException"
+                        "$ref": "#\/components\/responses\/ValidationException"
                     }
                 }
             }
         },
-        "/bank-statement-lines/bulk/status": {
-            "patch": {
-                "operationId": "bankStatementLine.bulkChangeStatus",
-                "summary": "Change the status of up to 100 selected bank lines atomically",
-                "tags": [
-                    "BankStatementLine"
-                ],
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "items": {
-                                        "type": "array",
-                                        "items": {
-                                            "type": "string",
-                                            "format": "uuid"
-                                        },
-                                        "minItems": 1,
-                                        "maxItems": 100,
-                                        "uniqueItems": true
-                                    },
-                                    "status": {
-                                        "$ref": "#/components/schemas/BankStatementLineStatus"
-                                    }
-                                },
-                                "required": [
-                                    "items",
-                                    "status"
-                                ]
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "success": {
-                                            "type": "boolean"
-                                        },
-                                        "data": {
-                                            "type": "array",
-                                            "items": {
-                                                "type": "object",
-                                                "properties": {
-                                                    "uuid": {
-                                                        "type": "string"
-                                                    },
-                                                    "number": {
-                                                        "type": "string"
-                                                    },
-                                                    "status": {
-                                                        "$ref": "#/components/schemas/BankStatementLineStatus"
-                                                    },
-                                                    "bank_transaction_id": {
-                                                        "type": [
-                                                            "string",
-                                                            "null"
-                                                        ]
-                                                    },
-                                                    "transaction_code": {
-                                                        "type": [
-                                                            "string",
-                                                            "null"
-                                                        ]
-                                                    },
-                                                    "amount_cents": {
-                                                        "type": "integer"
-                                                    },
-                                                    "counterparty_name": {
-                                                        "type": [
-                                                            "string",
-                                                            "null"
-                                                        ]
-                                                    },
-                                                    "counterparty_iban": {
-                                                        "type": [
-                                                            "string",
-                                                            "null"
-                                                        ]
-                                                    },
-                                                    "description": {
-                                                        "type": [
-                                                            "string",
-                                                            "null"
-                                                        ]
-                                                    },
-                                                    "booking_date": {
-                                                        "type": "string"
-                                                    },
-                                                    "value_date": {
-                                                        "type": [
-                                                            "string",
-                                                            "null"
-                                                        ]
-                                                    },
-                                                    "statement": {
-                                                        "type": [
-                                                            "object",
-                                                            "null"
-                                                        ],
-                                                        "properties": {
-                                                            "uuid": {
-                                                                "type": "string"
-                                                            },
-                                                            "number": {
-                                                                "type": "string"
-                                                            },
-                                                            "name": {
-                                                                "type": "string"
-                                                            },
-                                                            "iban": {
-                                                                "type": "string"
-                                                            },
-                                                            "statement_number": {
-                                                                "type": [
-                                                                    "string",
-                                                                    "null"
-                                                                ]
-                                                            }
-                                                        },
-                                                        "required": [
-                                                            "uuid",
-                                                            "number",
-                                                            "name",
-                                                            "iban",
-                                                            "statement_number"
-                                                        ]
-                                                    },
-                                                    "transaction": {
-                                                        "type": [
-                                                            "object",
-                                                            "null"
-                                                        ],
-                                                        "properties": {
-                                                            "uuid": {
-                                                                "type": "string"
-                                                            },
-                                                            "number": {
-                                                                "type": "string"
-                                                            }
-                                                        },
-                                                        "required": [
-                                                            "uuid",
-                                                            "number"
-                                                        ]
-                                                    }
-                                                },
-                                                "required": [
-                                                    "uuid",
-                                                    "number",
-                                                    "status",
-                                                    "bank_transaction_id",
-                                                    "transaction_code",
-                                                    "amount_cents",
-                                                    "counterparty_name",
-                                                    "counterparty_iban",
-                                                    "description",
-                                                    "booking_date",
-                                                    "value_date",
-                                                    "statement",
-                                                    "transaction"
-                                                ]
-                                            }
-                                        },
-                                        "message": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "required": [
-                                        "success",
-                                        "data",
-                                        "message"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "422": {
-                        "$ref": "#/components/responses/ValidationException"
-                    },
-                    "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
-                    }
-                }
-            }
-        },
-        "/bank-statement-lines/bulk/transactions": {
-            "post": {
-                "operationId": "bankStatementLine.bulkCreateTransactions",
-                "summary": "Create a transaction for each selected bank line atomically using one template",
-                "tags": [
-                    "BankStatementLine"
-                ],
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "items": {
-                                        "type": "array",
-                                        "items": {
-                                            "type": "string",
-                                            "format": "uuid"
-                                        },
-                                        "minItems": 1,
-                                        "maxItems": 100,
-                                        "uniqueItems": true
-                                    },
-                                    "template": {
-                                        "$ref": "#/components/schemas/TransactionTemplate"
-                                    },
-                                    "ledger_code": {
-                                        "type": [
-                                            "string",
-                                            "null"
-                                        ]
-                                    },
-                                    "contra_ledger_code": {
-                                        "type": [
-                                            "string",
-                                            "null"
-                                        ]
-                                    },
-                                    "vat_period_id": {
-                                        "type": [
-                                            "integer",
-                                            "null"
-                                        ]
-                                    }
-                                },
-                                "required": [
-                                    "items",
-                                    "template"
-                                ]
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "success": {
-                                            "type": "boolean"
-                                        },
-                                        "data": {
-                                            "type": "array",
-                                            "items": {
-                                                "type": "object",
-                                                "properties": {
-                                                    "uuid": {
-                                                        "type": "string"
-                                                    },
-                                                    "number": {
-                                                        "type": "string"
-                                                    },
-                                                    "status": {
-                                                        "$ref": "#/components/schemas/BankStatementLineStatus"
-                                                    },
-                                                    "bank_transaction_id": {
-                                                        "type": [
-                                                            "string",
-                                                            "null"
-                                                        ]
-                                                    },
-                                                    "transaction_code": {
-                                                        "type": [
-                                                            "string",
-                                                            "null"
-                                                        ]
-                                                    },
-                                                    "amount_cents": {
-                                                        "type": "integer"
-                                                    },
-                                                    "counterparty_name": {
-                                                        "type": [
-                                                            "string",
-                                                            "null"
-                                                        ]
-                                                    },
-                                                    "counterparty_iban": {
-                                                        "type": [
-                                                            "string",
-                                                            "null"
-                                                        ]
-                                                    },
-                                                    "description": {
-                                                        "type": [
-                                                            "string",
-                                                            "null"
-                                                        ]
-                                                    },
-                                                    "booking_date": {
-                                                        "type": "string"
-                                                    },
-                                                    "value_date": {
-                                                        "type": [
-                                                            "string",
-                                                            "null"
-                                                        ]
-                                                    },
-                                                    "statement": {
-                                                        "type": [
-                                                            "object",
-                                                            "null"
-                                                        ],
-                                                        "properties": {
-                                                            "uuid": {
-                                                                "type": "string"
-                                                            },
-                                                            "number": {
-                                                                "type": "string"
-                                                            },
-                                                            "name": {
-                                                                "type": "string"
-                                                            },
-                                                            "iban": {
-                                                                "type": "string"
-                                                            },
-                                                            "statement_number": {
-                                                                "type": [
-                                                                    "string",
-                                                                    "null"
-                                                                ]
-                                                            }
-                                                        },
-                                                        "required": [
-                                                            "uuid",
-                                                            "number",
-                                                            "name",
-                                                            "iban",
-                                                            "statement_number"
-                                                        ]
-                                                    },
-                                                    "transaction": {
-                                                        "type": [
-                                                            "object",
-                                                            "null"
-                                                        ],
-                                                        "properties": {
-                                                            "uuid": {
-                                                                "type": "string"
-                                                            },
-                                                            "number": {
-                                                                "type": "string"
-                                                            }
-                                                        },
-                                                        "required": [
-                                                            "uuid",
-                                                            "number"
-                                                        ]
-                                                    }
-                                                },
-                                                "required": [
-                                                    "uuid",
-                                                    "number",
-                                                    "status",
-                                                    "bank_transaction_id",
-                                                    "transaction_code",
-                                                    "amount_cents",
-                                                    "counterparty_name",
-                                                    "counterparty_iban",
-                                                    "description",
-                                                    "booking_date",
-                                                    "value_date",
-                                                    "statement",
-                                                    "transaction"
-                                                ]
-                                            }
-                                        },
-                                        "message": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "required": [
-                                        "success",
-                                        "data",
-                                        "message"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "422": {
-                        "$ref": "#/components/responses/ValidationException"
-                    },
-                    "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
-                    },
-                    "409": {
-                        "description": "A selected line is already processed or ignored.",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "message": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "required": [
-                                        "message"
-                                    ]
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/bank-statement-lines": {
+        "\/bank-statement-lines": {
             "get": {
                 "operationId": "bankStatementLine.index",
-                "summary": "List bank lines by booking date and ID, optionally filtered by transaction UUID",
+                "summary": "List bank lines with optional filters and ordered sort rules, defaulting to newest first",
                 "tags": [
                     "BankStatementLine"
                 ],
@@ -778,7 +354,7 @@
                         "name": "status",
                         "in": "query",
                         "schema": {
-                            "$ref": "#/components/schemas/BankStatementLineStatus"
+                            "$ref": "#\/components\/schemas\/BankStatementLineStatus"
                         }
                     },
                     {
@@ -807,13 +383,52 @@
                             ],
                             "maxLength": 255
                         }
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "key": {
+                                        "type": "string",
+                                        "enum": [
+                                            "number",
+                                            "status",
+                                            "bank_transaction_id",
+                                            "transaction_code",
+                                            "amount_cents",
+                                            "counterparty_name",
+                                            "counterparty_iban",
+                                            "description",
+                                            "booking_date",
+                                            "value_date"
+                                        ]
+                                    },
+                                    "order": {
+                                        "type": "string",
+                                        "enum": [
+                                            "asc",
+                                            "desc"
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "key",
+                                    "order"
+                                ]
+                            }
+                        },
+                        "x-deepObject-style": "qs"
                     }
                 ],
                 "responses": {
                     "200": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -835,7 +450,7 @@
                                                                 "type": "string"
                                                             },
                                                             "status": {
-                                                                "$ref": "#/components/schemas/BankStatementLineStatus"
+                                                                "$ref": "#\/components\/schemas\/BankStatementLineStatus"
                                                             },
                                                             "bank_transaction_id": {
                                                                 "type": [
@@ -982,16 +597,16 @@
                             }
                         }
                     },
-                    "422": {
-                        "$ref": "#/components/responses/ValidationException"
-                    },
                     "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
+                        "$ref": "#\/components\/responses\/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#\/components\/responses\/ValidationException"
                     }
                 }
             }
         },
-        "/bank-statement-lines/{line}": {
+        "\/bank-statement-lines\/{line}": {
             "get": {
                 "operationId": "bankStatementLine.show",
                 "summary": "Return a bank line and its statement and transaction references",
@@ -1013,7 +628,7 @@
                     "200": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -1030,7 +645,7 @@
                                                     "type": "string"
                                                 },
                                                 "status": {
-                                                    "$ref": "#/components/schemas/BankStatementLineStatus"
+                                                    "$ref": "#\/components\/schemas\/BankStatementLineStatus"
                                                 },
                                                 "bank_transaction_id": {
                                                     "type": [
@@ -1156,15 +771,15 @@
                         }
                     },
                     "404": {
-                        "$ref": "#/components/responses/ModelNotFoundException"
+                        "$ref": "#\/components\/responses\/ModelNotFoundException"
                     },
                     "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
+                        "$ref": "#\/components\/responses\/AuthenticationException"
                     }
                 }
             }
         },
-        "/bank-statement-lines/{line}/transaction": {
+        "\/bank-statement-lines\/{line}\/transaction": {
             "put": {
                 "operationId": "bankStatementLine.assign",
                 "summary": "Associate the UUID of an existing transaction and return the processed line",
@@ -1185,18 +800,9 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application/json": {
+                        "application\/json": {
                             "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "transaction_uuid": {
-                                        "type": "string",
-                                        "format": "uuid"
-                                    }
-                                },
-                                "required": [
-                                    "transaction_uuid"
-                                ]
+                                "$ref": "#\/components\/schemas\/BankStatementLineAssignRequest"
                             }
                         }
                     }
@@ -1205,7 +811,7 @@
                     "200": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -1222,7 +828,7 @@
                                                     "type": "string"
                                                 },
                                                 "status": {
-                                                    "$ref": "#/components/schemas/BankStatementLineStatus"
+                                                    "$ref": "#\/components\/schemas\/BankStatementLineStatus"
                                                 },
                                                 "bank_transaction_id": {
                                                     "type": [
@@ -1350,7 +956,7 @@
                     "409": {
                         "description": "The bank line cannot be linked to this transaction.",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -1365,14 +971,14 @@
                             }
                         }
                     },
-                    "422": {
-                        "$ref": "#/components/responses/ValidationException"
-                    },
                     "404": {
-                        "$ref": "#/components/responses/ModelNotFoundException"
+                        "$ref": "#\/components\/responses\/ModelNotFoundException"
                     },
                     "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
+                        "$ref": "#\/components\/responses\/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#\/components\/responses\/ValidationException"
                     }
                 }
             },
@@ -1396,35 +1002,9 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application/json": {
+                        "application\/json": {
                             "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "template": {
-                                        "$ref": "#/components/schemas/TransactionTemplate"
-                                    },
-                                    "ledger_code": {
-                                        "type": [
-                                            "string",
-                                            "null"
-                                        ]
-                                    },
-                                    "contra_ledger_code": {
-                                        "type": [
-                                            "string",
-                                            "null"
-                                        ]
-                                    },
-                                    "vat_period_id": {
-                                        "type": [
-                                            "integer",
-                                            "null"
-                                        ]
-                                    }
-                                },
-                                "required": [
-                                    "template"
-                                ]
+                                "$ref": "#\/components\/schemas\/BankStatementLineCreateTransactionRequest"
                             }
                         }
                     }
@@ -1433,7 +1013,7 @@
                     "200": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -1450,7 +1030,7 @@
                                                     "type": "string"
                                                 },
                                                 "status": {
-                                                    "$ref": "#/components/schemas/BankStatementLineStatus"
+                                                    "$ref": "#\/components\/schemas\/BankStatementLineStatus"
                                                 },
                                                 "bank_transaction_id": {
                                                     "type": [
@@ -1578,7 +1158,7 @@
                     "409": {
                         "description": "The line is already processed or ignored.",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -1593,19 +1173,19 @@
                             }
                         }
                     },
-                    "422": {
-                        "$ref": "#/components/responses/ValidationException"
-                    },
                     "404": {
-                        "$ref": "#/components/responses/ModelNotFoundException"
+                        "$ref": "#\/components\/responses\/ModelNotFoundException"
                     },
                     "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
+                        "$ref": "#\/components\/responses\/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#\/components\/responses\/ValidationException"
                     }
                 }
             }
         },
-        "/batches/register": {
+        "\/batches\/register": {
             "post": {
                 "operationId": "batch.register",
                 "summary": "Book a bulk purchase and return its transaction ID",
@@ -1615,9 +1195,9 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application/json": {
+                        "application\/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/BatchRegisterRequest"
+                                "$ref": "#\/components\/schemas\/BatchRegisterRequest"
                             }
                         }
                     }
@@ -1626,7 +1206,7 @@
                     "500": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -1661,7 +1241,7 @@
                     "200": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -1694,15 +1274,15 @@
                         }
                     },
                     "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
+                        "$ref": "#\/components\/responses\/AuthenticationException"
                     },
                     "422": {
-                        "$ref": "#/components/responses/ValidationException"
+                        "$ref": "#\/components\/responses\/ValidationException"
                     }
                 }
             }
         },
-        "/ledgers": {
+        "\/ledgers": {
             "get": {
                 "operationId": "ledger.index",
                 "summary": "List active ledgers by code, with optional search, type and category filters",
@@ -1727,7 +1307,7 @@
                         "schema": {
                             "anyOf": [
                                 {
-                                    "$ref": "#/components/schemas/LedgerType"
+                                    "$ref": "#\/components\/schemas\/LedgerType"
                                 },
                                 {
                                     "type": "null"
@@ -1741,7 +1321,7 @@
                         "schema": {
                             "anyOf": [
                                 {
-                                    "$ref": "#/components/schemas/LedgerCategory"
+                                    "$ref": "#\/components\/schemas\/LedgerCategory"
                                 },
                                 {
                                     "type": "null"
@@ -1754,7 +1334,7 @@
                     "200": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -1764,7 +1344,7 @@
                                         "data": {
                                             "type": "array",
                                             "items": {
-                                                "$ref": "#/components/schemas/Ledger"
+                                                "$ref": "#\/components\/schemas\/Ledger"
                                             }
                                         },
                                         "message": {
@@ -1782,15 +1362,15 @@
                         }
                     },
                     "422": {
-                        "$ref": "#/components/responses/ValidationException"
+                        "$ref": "#\/components\/responses\/ValidationException"
                     },
                     "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
+                        "$ref": "#\/components\/responses\/AuthenticationException"
                     }
                 }
             }
         },
-        "/purchase-obligations": {
+        "\/purchase-obligations": {
             "post": {
                 "operationId": "purchaseObligation.store",
                 "summary": "Book the purchase on account and record the outstanding amount",
@@ -1800,36 +1380,9 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application/json": {
+                        "application\/json": {
                             "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "external_reference": {
-                                        "type": [
-                                            "string",
-                                            "null"
-                                        ],
-                                        "maxLength": 255
-                                    },
-                                    "description": {
-                                        "type": "string",
-                                        "maxLength": 200
-                                    },
-                                    "total_cents": {
-                                        "type": "integer",
-                                        "minimum": 1,
-                                        "maximum": 2147483647
-                                    },
-                                    "purchase_date": {
-                                        "type": "string",
-                                        "format": "date"
-                                    }
-                                },
-                                "required": [
-                                    "description",
-                                    "total_cents",
-                                    "purchase_date"
-                                ]
+                                "$ref": "#\/components\/schemas\/PurchaseObligationStoreRequest"
                             }
                         }
                     }
@@ -1838,7 +1391,7 @@
                     "200": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -1881,7 +1434,7 @@
                     "409": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -1911,15 +1464,15 @@
                         }
                     },
                     "422": {
-                        "$ref": "#/components/responses/ValidationException"
+                        "$ref": "#\/components\/responses\/ValidationException"
                     },
                     "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
+                        "$ref": "#\/components\/responses\/AuthenticationException"
                     }
                 }
             }
         },
-        "/purchase-obligations/{obligation}": {
+        "\/purchase-obligations\/{obligation}": {
             "get": {
                 "operationId": "purchaseObligation.show",
                 "summary": "Return the original and remaining amount of an obligation",
@@ -1940,7 +1493,7 @@
                     "200": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -1985,15 +1538,15 @@
                         }
                     },
                     "404": {
-                        "$ref": "#/components/responses/ModelNotFoundException"
+                        "$ref": "#\/components\/responses\/ModelNotFoundException"
                     },
                     "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
+                        "$ref": "#\/components\/responses\/AuthenticationException"
                     }
                 }
             }
         },
-        "/purchase-obligations/{obligation}/payments": {
+        "\/purchase-obligations\/{obligation}\/payments": {
             "post": {
                 "operationId": "purchaseObligation.pay",
                 "summary": "Post a full or partial payment and reduce the outstanding amount",
@@ -2013,32 +1566,9 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application/json": {
+                        "application\/json": {
                             "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "amount_cents": {
-                                        "type": "integer",
-                                        "minimum": 1,
-                                        "maximum": 2147483647
-                                    },
-                                    "payment_date": {
-                                        "type": "string",
-                                        "format": "date"
-                                    },
-                                    "payment_method": {
-                                        "type": "string",
-                                        "enum": [
-                                            "bank",
-                                            "cash"
-                                        ]
-                                    }
-                                },
-                                "required": [
-                                    "amount_cents",
-                                    "payment_date",
-                                    "payment_method"
-                                ]
+                                "$ref": "#\/components\/schemas\/PurchaseObligationPayRequest"
                             }
                         }
                     }
@@ -2047,7 +1577,7 @@
                     "200": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -2090,7 +1620,7 @@
                     "409": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -2120,15 +1650,15 @@
                         }
                     },
                     "422": {
-                        "$ref": "#/components/responses/ValidationException"
+                        "$ref": "#\/components\/responses\/ValidationException"
                     },
                     "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
+                        "$ref": "#\/components\/responses\/AuthenticationException"
                     }
                 }
             }
         },
-        "/sales/register": {
+        "\/sales\/register": {
             "post": {
                 "operationId": "sales.register",
                 "summary": "Register a sale and return the invoice identifier and number",
@@ -2138,9 +1668,9 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application/json": {
+                        "application\/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/SaleRegisterRequest"
+                                "$ref": "#\/components\/schemas\/SaleRegisterRequest"
                             }
                         }
                     }
@@ -2149,7 +1679,7 @@
                     "500": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -2184,7 +1714,7 @@
                     "200": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -2221,15 +1751,15 @@
                         }
                     },
                     "422": {
-                        "$ref": "#/components/responses/ValidationException"
+                        "$ref": "#\/components\/responses\/ValidationException"
                     },
                     "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
+                        "$ref": "#\/components\/responses\/AuthenticationException"
                     }
                 }
             }
         },
-        "/sales/return": {
+        "\/sales\/return": {
             "post": {
                 "operationId": "sales.return",
                 "summary": "Register a sales return and return the credit note identifier and number",
@@ -2239,9 +1769,9 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application/json": {
+                        "application\/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/SaleReturnRequest"
+                                "$ref": "#\/components\/schemas\/SaleReturnRequest"
                             }
                         }
                     }
@@ -2250,7 +1780,7 @@
                     "500": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -2283,12 +1813,12 @@
                         }
                     },
                     "422": {
-                        "$ref": "#/components/responses/ValidationException"
+                        "$ref": "#\/components\/responses\/ValidationException"
                     },
                     "200": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -2325,16 +1855,15 @@
                         }
                     },
                     "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
+                        "$ref": "#\/components\/responses\/AuthenticationException"
                     }
                 }
             }
         },
-        "/transactions": {
+        "\/transactions": {
             "get": {
                 "operationId": "transaction.index",
-                "description": "Apply sortBy rules in their supplied order, using the same key and order\npairs as the web table. The default order is newest booking date first.",
-                "summary": "List transactions with filters and pagination",
+                "summary": "List transactions with pagination, booking-date and ledger filters, and journal-entry summaries",
                 "tags": [
                     "Transaction"
                 ],
@@ -2438,7 +1967,7 @@
                     "200": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -2449,125 +1978,157 @@
                                             "type": "object",
                                             "properties": {
                                                 "items": {
-                                                    "type": "array",
-                                                    "items": {
-                                                        "type": "object",
-                                                        "properties": {
-                                                            "uuid": {
-                                                                "type": "string"
-                                                            },
-                                                            "number": {
-                                                                "type": "string"
-                                                            },
-                                                            "external_reference": {
-                                                                "type": [
-                                                                    "string",
-                                                                    "null"
-                                                                ]
-                                                            },
-                                                            "title": {
-                                                                "type": "string"
-                                                            },
-                                                            "description": {
-                                                                "type": [
-                                                                    "string",
-                                                                    "null"
-                                                                ]
-                                                            },
-                                                            "booking_date": {
-                                                                "type": [
-                                                                    "string",
-                                                                    "null"
-                                                                ]
-                                                            },
-                                                            "journal_entries_count": {
-                                                                "type": "integer"
-                                                            },
-                                                            "invoice": {
-                                                                "type": [
-                                                                    "object",
-                                                                    "null"
-                                                                ],
+                                                    "anyOf": [
+                                                        {
+                                                            "type": "string"
+                                                        },
+                                                        {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "object",
                                                                 "properties": {
-                                                                    "type": {
+                                                                    "uuid": {
                                                                         "type": "string"
                                                                     },
-                                                                    "total_cents": {
-                                                                        "type": "integer"
+                                                                    "number": {
+                                                                        "type": "string"
                                                                     },
-                                                                    "vat_cents": {
-                                                                        "type": "integer"
+                                                                    "external_reference": {
+                                                                        "type": [
+                                                                            "string",
+                                                                            "null"
+                                                                        ]
+                                                                    },
+                                                                    "title": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "description": {
+                                                                        "type": [
+                                                                            "string",
+                                                                            "null"
+                                                                        ]
+                                                                    },
+                                                                    "booking_date": {
+                                                                        "type": [
+                                                                            "string",
+                                                                            "null"
+                                                                        ]
+                                                                    },
+                                                                    "journal_entries_count": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "invoice": {
+                                                                        "type": [
+                                                                            "object",
+                                                                            "null"
+                                                                        ],
+                                                                        "properties": {
+                                                                            "type": {
+                                                                                "type": "string"
+                                                                            },
+                                                                            "total_cents": {
+                                                                                "type": [
+                                                                                    "integer",
+                                                                                    "string"
+                                                                                ]
+                                                                            },
+                                                                            "vat_cents": {
+                                                                                "type": [
+                                                                                    "integer",
+                                                                                    "string"
+                                                                                ]
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "type",
+                                                                            "total_cents",
+                                                                            "vat_cents"
+                                                                        ]
+                                                                    },
+                                                                    "journal_entries": {
+                                                                        "anyOf": [
+                                                                            {
+                                                                                "type": "array",
+                                                                                "items": {
+                                                                                    "type": "object",
+                                                                                    "properties": {
+                                                                                        "amount_cents": {
+                                                                                            "type": "integer"
+                                                                                        },
+                                                                                        "ledger": {
+                                                                                            "type": "object",
+                                                                                            "properties": {
+                                                                                                "code": {
+                                                                                                    "type": "string"
+                                                                                                },
+                                                                                                "name": {
+                                                                                                    "type": "string"
+                                                                                                },
+                                                                                                "type": {
+                                                                                                    "type": "string"
+                                                                                                },
+                                                                                                "category": {
+                                                                                                    "type": "string"
+                                                                                                }
+                                                                                            },
+                                                                                            "required": [
+                                                                                                "code",
+                                                                                                "name",
+                                                                                                "type",
+                                                                                                "category"
+                                                                                            ]
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "amount_cents",
+                                                                                        "ledger"
+                                                                                    ]
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "type": "string"
+                                                                            }
+                                                                        ]
                                                                     }
                                                                 },
                                                                 "required": [
-                                                                    "type",
-                                                                    "total_cents",
-                                                                    "vat_cents"
+                                                                    "uuid",
+                                                                    "number",
+                                                                    "external_reference",
+                                                                    "title",
+                                                                    "description",
+                                                                    "booking_date",
+                                                                    "journal_entries_count",
+                                                                    "invoice",
+                                                                    "journal_entries"
                                                                 ]
-                                                            },
-                                                            "journal_entries": {
-                                                                "type": "array",
-                                                                "items": {
-                                                                    "type": "object",
-                                                                    "properties": {
-                                                                        "amount_cents": {
-                                                                            "type": "integer"
-                                                                        },
-                                                                        "ledger": {
-                                                                            "type": "object",
-                                                                            "properties": {
-                                                                                "code": {
-                                                                                    "type": "string"
-                                                                                },
-                                                                                "name": {
-                                                                                    "type": "string"
-                                                                                },
-                                                                                "type": {
-                                                                                    "type": "string"
-                                                                                },
-                                                                                "category": {
-                                                                                    "type": "string"
-                                                                                }
-                                                                            },
-                                                                            "required": [
-                                                                                "code",
-                                                                                "name",
-                                                                                "type",
-                                                                                "category"
-                                                                            ]
-                                                                        }
-                                                                    },
-                                                                    "required": [
-                                                                        "amount_cents",
-                                                                        "ledger"
-                                                                    ]
-                                                                }
                                                             }
-                                                        },
-                                                        "required": [
-                                                            "uuid",
-                                                            "number",
-                                                            "external_reference",
-                                                            "title",
-                                                            "description",
-                                                            "booking_date",
-                                                            "journal_entries_count",
-                                                            "invoice",
-                                                            "journal_entries"
-                                                        ]
-                                                    }
+                                                        }
+                                                    ]
                                                 },
                                                 "page": {
-                                                    "type": "integer"
+                                                    "type": [
+                                                        "string",
+                                                        "integer"
+                                                    ]
                                                 },
                                                 "per_page": {
-                                                    "type": "integer"
+                                                    "type": [
+                                                        "string",
+                                                        "integer"
+                                                    ]
                                                 },
                                                 "total": {
-                                                    "type": "integer"
+                                                    "type": [
+                                                        "string",
+                                                        "integer"
+                                                    ]
                                                 },
                                                 "last_page": {
-                                                    "type": "integer"
+                                                    "type": [
+                                                        "string",
+                                                        "integer"
+                                                    ]
                                                 }
                                             },
                                             "required": [
@@ -2593,15 +2154,15 @@
                         }
                     },
                     "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
+                        "$ref": "#\/components\/responses\/AuthenticationException"
                     },
                     "422": {
-                        "$ref": "#/components/responses/ValidationException"
+                        "$ref": "#\/components\/responses\/ValidationException"
                     }
                 }
             }
         },
-        "/transactions/{transaction}": {
+        "\/transactions\/{transaction}": {
             "get": {
                 "operationId": "transaction.show",
                 "summary": "Return a transaction with its journal entries and source reference",
@@ -2623,7 +2184,7 @@
                     "200": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -2772,15 +2333,15 @@
                         }
                     },
                     "404": {
-                        "$ref": "#/components/responses/ModelNotFoundException"
+                        "$ref": "#\/components\/responses\/ModelNotFoundException"
                     },
                     "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
+                        "$ref": "#\/components\/responses\/AuthenticationException"
                     }
                 }
             }
         },
-        "/transactions/register": {
+        "\/transactions\/register": {
             "post": {
                 "operationId": "transaction.register",
                 "summary": "Register a transaction, its balanced journal entries and an optional invoice",
@@ -2790,9 +2351,9 @@
                 "requestBody": {
                     "required": true,
                     "content": {
-                        "application/json": {
+                        "application\/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/TransactionRegisterRequest"
+                                "$ref": "#\/components\/schemas\/TransactionRegisterRequest"
                             }
                         }
                     }
@@ -2801,7 +2362,7 @@
                     "500": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -2836,7 +2397,7 @@
                     "200": {
                         "description": "",
                         "content": {
-                            "application/json": {
+                            "application\/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
@@ -2877,10 +2438,10 @@
                         }
                     },
                     "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
+                        "$ref": "#\/components\/responses\/AuthenticationException"
                     },
                     "422": {
-                        "$ref": "#/components/responses/ValidationException"
+                        "$ref": "#\/components\/responses\/ValidationException"
                     }
                 }
             }
@@ -2894,6 +2455,49 @@
             }
         },
         "schemas": {
+            "BankStatementLineAssignRequest": {
+                "type": "object",
+                "properties": {
+                    "transaction_uuid": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "required": [
+                    "transaction_uuid"
+                ],
+                "title": "BankStatementLineAssignRequest"
+            },
+            "BankStatementLineCreateTransactionRequest": {
+                "type": "object",
+                "properties": {
+                    "template": {
+                        "$ref": "#\/components\/schemas\/TransactionTemplate"
+                    },
+                    "ledger_code": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "contra_ledger_code": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "vat_period_id": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "template"
+                ],
+                "title": "BankStatementLineCreateTransactionRequest"
+            },
             "BankStatementLineStatus": {
                 "type": "string",
                 "description": "Worklist status for an imported bank line.\n",
@@ -2903,6 +2507,27 @@
                     "ignored"
                 ],
                 "title": "BankStatementLineStatus"
+            },
+            "BankStatementStoreRequest": {
+                "type": "object",
+                "description": "Validate the display name and CAMT file for a bank statement import.",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                    },
+                    "xml_file": {
+                        "type": "string",
+                        "format": "binary",
+                        "contentMediaType": "application\/octet-stream"
+                    }
+                },
+                "required": [
+                    "name",
+                    "xml_file"
+                ],
+                "title": "BankStatementStoreRequest"
             },
             "BatchRegisterRequest": {
                 "type": "object",
@@ -2930,7 +2555,7 @@
                         "description": "Bijv. 200.00"
                     },
                     "payment_method": {
-                        "$ref": "#/components/schemas/PaymentMethod"
+                        "$ref": "#\/components\/schemas\/PaymentMethod"
                     }
                 },
                 "required": [
@@ -3096,6 +2721,76 @@
                 ],
                 "title": "Platforms"
             },
+            "PurchaseObligationPayRequest": {
+                "type": "object",
+                "properties": {
+                    "key": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9._:-]+$",
+                        "maxLength": 128
+                    },
+                    "amount_cents": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 2147483647
+                    },
+                    "payment_date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "payment_method": {
+                        "type": "string",
+                        "enum": [
+                            "bank",
+                            "cash"
+                        ]
+                    }
+                },
+                "required": [
+                    "key",
+                    "amount_cents",
+                    "payment_date",
+                    "payment_method"
+                ],
+                "title": "PurchaseObligationPayRequest"
+            },
+            "PurchaseObligationStoreRequest": {
+                "type": "object",
+                "properties": {
+                    "key": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9._:-]+$",
+                        "maxLength": 128
+                    },
+                    "external_reference": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 255
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "total_cents": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 2147483647
+                    },
+                    "purchase_date": {
+                        "type": "string",
+                        "format": "date"
+                    }
+                },
+                "required": [
+                    "key",
+                    "description",
+                    "total_cents",
+                    "purchase_date"
+                ],
+                "title": "PurchaseObligationStoreRequest"
+            },
             "SaleRegisterRequest": {
                 "type": "object",
                 "description": "Validate the platform order, customer and fee breakdown in cents.",
@@ -3108,7 +2803,7 @@
                         "maxLength": 255
                     },
                     "platform": {
-                        "$ref": "#/components/schemas/Platforms"
+                        "$ref": "#\/components\/schemas\/Platforms"
                     },
                     "gross_amount_cents": {
                         "type": "integer",
@@ -3207,7 +2902,7 @@
                         "maxLength": 255
                     },
                     "platform": {
-                        "$ref": "#/components/schemas/Platforms"
+                        "$ref": "#\/components\/schemas\/Platforms"
                     },
                     "payment_method": {
                         "type": "string",
@@ -3496,34 +3191,13 @@
                     "other"
                 ],
                 "title": "TransactionTemplate"
-            },
-            "UploadRequest": {
-                "type": "object",
-                "description": "Validate the display name and CAMT file for a bank statement import.",
-                "properties": {
-                    "name": {
-                        "type": "string",
-                        "minLength": 1,
-                        "maxLength": 255
-                    },
-                    "xml_file": {
-                        "type": "string",
-                        "format": "binary",
-                        "contentMediaType": "application/octet-stream"
-                    }
-                },
-                "required": [
-                    "name",
-                    "xml_file"
-                ],
-                "title": "UploadRequest"
             }
         },
         "responses": {
             "ValidationException": {
                 "description": "Validation error",
                 "content": {
-                    "application/json": {
+                    "application\/json": {
                         "schema": {
                             "type": "object",
                             "properties": {
@@ -3553,7 +3227,7 @@
             "AuthenticationException": {
                 "description": "Unauthenticated",
                 "content": {
-                    "application/json": {
+                    "application\/json": {
                         "schema": {
                             "type": "object",
                             "properties": {
@@ -3572,7 +3246,7 @@
             "ModelNotFoundException": {
                 "description": "Not found",
                 "content": {
-                    "application/json": {
+                    "application\/json": {
                         "schema": {
                             "type": "object",
                             "properties": {

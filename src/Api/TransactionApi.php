@@ -134,7 +134,7 @@ class TransactionApi
     /**
      * Operation transactionIndex
      *
-     * List transactions with filters and pagination
+     * List transactions with pagination, booking-date and ledger filters, and journal-entry summaries
      *
      * @param  int|null $page page (optional)
      * @param  int|null $per_page per_page (optional)
@@ -158,7 +158,7 @@ class TransactionApi
     /**
      * Operation transactionIndexWithHttpInfo
      *
-     * List transactions with filters and pagination
+     * List transactions with pagination, booking-date and ledger filters, and journal-entry summaries
      *
      * @param  int|null $page (optional)
      * @param  int|null $per_page (optional)
@@ -278,7 +278,7 @@ class TransactionApi
     /**
      * Operation transactionIndexAsync
      *
-     * List transactions with filters and pagination
+     * List transactions with pagination, booking-date and ledger filters, and journal-entry summaries
      *
      * @param  int|null $page (optional)
      * @param  int|null $per_page (optional)
@@ -305,7 +305,7 @@ class TransactionApi
     /**
      * Operation transactionIndexAsyncWithHttpInfo
      *
-     * List transactions with filters and pagination
+     * List transactions with pagination, booking-date and ledger filters, and journal-entry summaries
      *
      * @param  int|null $page (optional)
      * @param  int|null $per_page (optional)

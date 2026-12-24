@@ -49,7 +49,7 @@ class PurchaseObligationStoreRequest implements ModelInterface, ArrayAccess, \Js
      *
      * @var string
      */
-    protected static $openAPIModelName = 'purchaseObligation_store_request';
+    protected static $openAPIModelName = 'PurchaseObligationStoreRequest';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -57,6 +57,7 @@ class PurchaseObligationStoreRequest implements ModelInterface, ArrayAccess, \Js
      * @var string[]
      */
     protected static $openAPITypes = [
+        'key' => 'string',
         'external_reference' => 'string',
         'description' => 'string',
         'total_cents' => 'int',
@@ -71,6 +72,7 @@ class PurchaseObligationStoreRequest implements ModelInterface, ArrayAccess, \Js
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'key' => null,
         'external_reference' => null,
         'description' => null,
         'total_cents' => null,
@@ -83,6 +85,7 @@ class PurchaseObligationStoreRequest implements ModelInterface, ArrayAccess, \Js
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'key' => false,
         'external_reference' => true,
         'description' => false,
         'total_cents' => false,
@@ -175,6 +178,7 @@ class PurchaseObligationStoreRequest implements ModelInterface, ArrayAccess, \Js
      * @var string[]
      */
     protected static $attributeMap = [
+        'key' => 'key',
         'external_reference' => 'external_reference',
         'description' => 'description',
         'total_cents' => 'total_cents',
@@ -187,6 +191,7 @@ class PurchaseObligationStoreRequest implements ModelInterface, ArrayAccess, \Js
      * @var string[]
      */
     protected static $setters = [
+        'key' => 'setKey',
         'external_reference' => 'setExternalReference',
         'description' => 'setDescription',
         'total_cents' => 'setTotalCents',
@@ -199,6 +204,7 @@ class PurchaseObligationStoreRequest implements ModelInterface, ArrayAccess, \Js
      * @var string[]
      */
     protected static $getters = [
+        'key' => 'getKey',
         'external_reference' => 'getExternalReference',
         'description' => 'getDescription',
         'total_cents' => 'getTotalCents',
@@ -262,6 +268,7 @@ class PurchaseObligationStoreRequest implements ModelInterface, ArrayAccess, \Js
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('key', $data ?? [], null);
         $this->setIfExists('external_reference', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('total_cents', $data ?? [], null);
@@ -294,6 +301,17 @@ class PurchaseObligationStoreRequest implements ModelInterface, ArrayAccess, \Js
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        if ($this->container['key'] === null) {
+            $invalidProperties[] = "'key' can't be null";
+        }
+        if ((mb_strlen($this->container['key']) > 128)) {
+            $invalidProperties[] = "invalid value for 'key', the character length must be smaller than or equal to 128.";
+        }
+
+        if (!preg_match("/^[A-Za-z0-9._:-]+$/", $this->container['key'])) {
+            $invalidProperties[] = "invalid value for 'key', must be conform to the pattern /^[A-Za-z0-9._:-]+$/.";
+        }
 
         if (!is_null($this->container['external_reference']) && (mb_strlen($this->container['external_reference']) > 255)) {
             $invalidProperties[] = "invalid value for 'external_reference', the character length must be smaller than or equal to 255.";
@@ -334,6 +352,40 @@ class PurchaseObligationStoreRequest implements ModelInterface, ArrayAccess, \Js
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets key
+     *
+     * @return string
+     */
+    public function getKey()
+    {
+        return $this->container['key'];
+    }
+
+    /**
+     * Sets key
+     *
+     * @param string $key key
+     *
+     * @return self
+     */
+    public function setKey($key)
+    {
+        if (is_null($key)) {
+            throw new \InvalidArgumentException('non-nullable key cannot be null');
+        }
+        if ((mb_strlen($key) > 128)) {
+            throw new \InvalidArgumentException('invalid length for $key when calling PurchaseObligationStoreRequest., must be smaller than or equal to 128.');
+        }
+        if ((!preg_match("/^[A-Za-z0-9._:-]+$/", ObjectSerializer::toString($key)))) {
+            throw new \InvalidArgumentException("invalid value for \$key when calling PurchaseObligationStoreRequest., must conform to the pattern /^[A-Za-z0-9._:-]+$/.");
+        }
+
+        $this->container['key'] = $key;
+
+        return $this;
+    }
 
     /**
      * Gets external_reference

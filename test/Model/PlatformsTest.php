@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * PlatformsTest Class Doc Comment
  *
  * @category    Class
- * @description Platforms
+ * @description Sales channels accepted by the order import.
  * @package     Book2000\ApiClient
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

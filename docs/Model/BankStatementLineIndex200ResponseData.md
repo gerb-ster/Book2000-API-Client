@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**items** | [**\Book2000\ApiClient\Model\BankStatementLineBulkChangeStatus200ResponseDataInner[]**](BankStatementLineBulkChangeStatus200ResponseDataInner.md) |  |
+**items** | [**\Book2000\ApiClient\Model\BankStatementLineIndex200ResponseDataItemsInner[]**](BankStatementLineIndex200ResponseDataItemsInner.md) |  |
 **page** | **int** |  |
 **per_page** | **int** |  |
 **total** | **int** |  |

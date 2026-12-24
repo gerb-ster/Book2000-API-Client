@@ -49,7 +49,7 @@ class PurchaseObligationPayRequest implements ModelInterface, ArrayAccess, \Json
      *
      * @var string
      */
-    protected static $openAPIModelName = 'purchaseObligation_pay_request';
+    protected static $openAPIModelName = 'PurchaseObligationPayRequest';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -57,6 +57,7 @@ class PurchaseObligationPayRequest implements ModelInterface, ArrayAccess, \Json
      * @var string[]
      */
     protected static $openAPITypes = [
+        'key' => 'string',
         'amount_cents' => 'int',
         'payment_date' => '\DateTime',
         'payment_method' => 'string'
@@ -70,6 +71,7 @@ class PurchaseObligationPayRequest implements ModelInterface, ArrayAccess, \Json
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'key' => null,
         'amount_cents' => null,
         'payment_date' => 'date',
         'payment_method' => null
@@ -81,6 +83,7 @@ class PurchaseObligationPayRequest implements ModelInterface, ArrayAccess, \Json
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'key' => false,
         'amount_cents' => false,
         'payment_date' => false,
         'payment_method' => false
@@ -172,6 +175,7 @@ class PurchaseObligationPayRequest implements ModelInterface, ArrayAccess, \Json
      * @var string[]
      */
     protected static $attributeMap = [
+        'key' => 'key',
         'amount_cents' => 'amount_cents',
         'payment_date' => 'payment_date',
         'payment_method' => 'payment_method'
@@ -183,6 +187,7 @@ class PurchaseObligationPayRequest implements ModelInterface, ArrayAccess, \Json
      * @var string[]
      */
     protected static $setters = [
+        'key' => 'setKey',
         'amount_cents' => 'setAmountCents',
         'payment_date' => 'setPaymentDate',
         'payment_method' => 'setPaymentMethod'
@@ -194,6 +199,7 @@ class PurchaseObligationPayRequest implements ModelInterface, ArrayAccess, \Json
      * @var string[]
      */
     protected static $getters = [
+        'key' => 'getKey',
         'amount_cents' => 'getAmountCents',
         'payment_date' => 'getPaymentDate',
         'payment_method' => 'getPaymentMethod'
@@ -271,6 +277,7 @@ class PurchaseObligationPayRequest implements ModelInterface, ArrayAccess, \Json
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('key', $data ?? [], null);
         $this->setIfExists('amount_cents', $data ?? [], null);
         $this->setIfExists('payment_date', $data ?? [], null);
         $this->setIfExists('payment_method', $data ?? [], null);
@@ -302,6 +309,17 @@ class PurchaseObligationPayRequest implements ModelInterface, ArrayAccess, \Json
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        if ($this->container['key'] === null) {
+            $invalidProperties[] = "'key' can't be null";
+        }
+        if ((mb_strlen($this->container['key']) > 128)) {
+            $invalidProperties[] = "invalid value for 'key', the character length must be smaller than or equal to 128.";
+        }
+
+        if (!preg_match("/^[A-Za-z0-9._:-]+$/", $this->container['key'])) {
+            $invalidProperties[] = "invalid value for 'key', must be conform to the pattern /^[A-Za-z0-9._:-]+$/.";
+        }
 
         if ($this->container['amount_cents'] === null) {
             $invalidProperties[] = "'amount_cents' can't be null";
@@ -343,6 +361,40 @@ class PurchaseObligationPayRequest implements ModelInterface, ArrayAccess, \Json
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets key
+     *
+     * @return string
+     */
+    public function getKey()
+    {
+        return $this->container['key'];
+    }
+
+    /**
+     * Sets key
+     *
+     * @param string $key key
+     *
+     * @return self
+     */
+    public function setKey($key)
+    {
+        if (is_null($key)) {
+            throw new \InvalidArgumentException('non-nullable key cannot be null');
+        }
+        if ((mb_strlen($key) > 128)) {
+            throw new \InvalidArgumentException('invalid length for $key when calling PurchaseObligationPayRequest., must be smaller than or equal to 128.');
+        }
+        if ((!preg_match("/^[A-Za-z0-9._:-]+$/", ObjectSerializer::toString($key)))) {
+            throw new \InvalidArgumentException("invalid value for \$key when calling PurchaseObligationPayRequest., must conform to the pattern /^[A-Za-z0-9._:-]+$/.");
+        }
+
+        $this->container['key'] = $key;
+
+        return $this;
+    }
 
     /**
      * Gets amount_cents

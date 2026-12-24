@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * LedgerCategoryTest Class Doc Comment
  *
  * @category    Class
- * @description LedgerCategory
+ * @description Statement on which a ledger is reported.
  * @package     Book2000\ApiClient
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

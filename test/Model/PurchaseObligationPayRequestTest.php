@@ -80,6 +80,15 @@ class PurchaseObligationPayRequestTest extends TestCase
     }
 
     /**
+     * Test attribute "key"
+     */
+    public function testPropertyKey()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "amount_cents"
      */
     public function testPropertyAmountCents()

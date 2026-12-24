@@ -98,6 +98,15 @@ class TransactionShow200ResponseDataTest extends TestCase
     }
 
     /**
+     * Test attribute "external_reference"
+     */
+    public function testPropertyExternalReference()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "title"
      */
     public function testPropertyTitle()

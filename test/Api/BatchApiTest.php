@@ -74,7 +74,7 @@ class BatchApiTest extends TestCase
     /**
      * Test case for batchRegister
      *
-     * Register a batch.
+     * Book a bulk purchase and return its transaction ID.
      *
      */
     public function testBatchRegister()
