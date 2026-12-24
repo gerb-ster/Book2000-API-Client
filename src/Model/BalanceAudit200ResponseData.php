@@ -342,7 +342,7 @@ class BalanceAudit200ResponseData implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets unbalanced_transactions
      *
-     * @param \Book2000\ApiClient\Model\BalanceAudit200ResponseDataUnbalancedTransactionsInner[] $unbalanced_transactions Zoek transacties waarbij de som van de regels NIET gelijk is aan 0
+     * @param \Book2000\ApiClient\Model\BalanceAudit200ResponseDataUnbalancedTransactionsInner[] $unbalanced_transactions unbalanced_transactions
      *
      * @return self
      */

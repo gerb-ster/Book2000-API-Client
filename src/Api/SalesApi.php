@@ -131,7 +131,7 @@ class SalesApi
     /**
      * Operation salesRegister
      *
-     * Register a sale
+     * Register a sale and return the invoice identifier and number
      *
      * @param  \Book2000\ApiClient\Model\SaleRegisterRequest $sale_register_request sale_register_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['salesRegister'] to see the possible values for this operation
@@ -149,7 +149,7 @@ class SalesApi
     /**
      * Operation salesRegisterWithHttpInfo
      *
-     * Register a sale
+     * Register a sale and return the invoice identifier and number
      *
      * @param  \Book2000\ApiClient\Model\SaleRegisterRequest $sale_register_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['salesRegister'] to see the possible values for this operation
@@ -277,7 +277,7 @@ class SalesApi
     /**
      * Operation salesRegisterAsync
      *
-     * Register a sale
+     * Register a sale and return the invoice identifier and number
      *
      * @param  \Book2000\ApiClient\Model\SaleRegisterRequest $sale_register_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['salesRegister'] to see the possible values for this operation
@@ -298,7 +298,7 @@ class SalesApi
     /**
      * Operation salesRegisterAsyncWithHttpInfo
      *
-     * Register a sale
+     * Register a sale and return the invoice identifier and number
      *
      * @param  \Book2000\ApiClient\Model\SaleRegisterRequest $sale_register_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['salesRegister'] to see the possible values for this operation
@@ -461,6 +461,8 @@ class SalesApi
     /**
      * Operation salesReturn
      *
+     * Register a sales return and return the credit note identifier and number
+     *
      * @param  \Book2000\ApiClient\Model\SaleReturnRequest $sale_return_request sale_return_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['salesReturn'] to see the possible values for this operation
      *
@@ -476,6 +478,8 @@ class SalesApi
 
     /**
      * Operation salesReturnWithHttpInfo
+     *
+     * Register a sales return and return the credit note identifier and number
      *
      * @param  \Book2000\ApiClient\Model\SaleReturnRequest $sale_return_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['salesReturn'] to see the possible values for this operation
@@ -603,6 +607,8 @@ class SalesApi
     /**
      * Operation salesReturnAsync
      *
+     * Register a sales return and return the credit note identifier and number
+     *
      * @param  \Book2000\ApiClient\Model\SaleReturnRequest $sale_return_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['salesReturn'] to see the possible values for this operation
      *
@@ -621,6 +627,8 @@ class SalesApi
 
     /**
      * Operation salesReturnAsyncWithHttpInfo
+     *
+     * Register a sales return and return the credit note identifier and number
      *
      * @param  \Book2000\ApiClient\Model\SaleReturnRequest $sale_return_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['salesReturn'] to see the possible values for this operation

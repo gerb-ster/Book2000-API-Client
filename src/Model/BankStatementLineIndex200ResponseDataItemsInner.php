@@ -908,3 +908,5 @@ class BankStatementLineIndex200ResponseDataItemsInner implements ModelInterface,
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
+
+

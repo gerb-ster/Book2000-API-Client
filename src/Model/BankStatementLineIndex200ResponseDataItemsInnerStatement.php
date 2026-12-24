@@ -563,3 +563,5 @@ class BankStatementLineIndex200ResponseDataItemsInnerStatement implements ModelI
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
+
+

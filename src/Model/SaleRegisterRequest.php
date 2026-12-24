@@ -35,7 +35,7 @@ use \Book2000\ApiClient\ObjectSerializer;
  * SaleRegisterRequest Class Doc Comment
  *
  * @category Class
- * @description Class RegisterRequest
+ * @description Validate the platform order, customer and fee breakdown in cents.
  * @package  Book2000\ApiClient
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -58,6 +58,7 @@ class SaleRegisterRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $openAPITypes = [
+        'external_reference' => 'string',
         'platform' => '\Book2000\ApiClient\Model\Platforms',
         'gross_amount_cents' => 'int',
         'fee_cents' => 'int',
@@ -78,6 +79,7 @@ class SaleRegisterRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'external_reference' => null,
         'platform' => null,
         'gross_amount_cents' => null,
         'fee_cents' => null,
@@ -96,6 +98,7 @@ class SaleRegisterRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'external_reference' => true,
         'platform' => false,
         'gross_amount_cents' => false,
         'fee_cents' => false,
@@ -194,6 +197,7 @@ class SaleRegisterRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $attributeMap = [
+        'external_reference' => 'external_reference',
         'platform' => 'platform',
         'gross_amount_cents' => 'gross_amount_cents',
         'fee_cents' => 'fee_cents',
@@ -212,6 +216,7 @@ class SaleRegisterRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $setters = [
+        'external_reference' => 'setExternalReference',
         'platform' => 'setPlatform',
         'gross_amount_cents' => 'setGrossAmountCents',
         'fee_cents' => 'setFeeCents',
@@ -230,6 +235,7 @@ class SaleRegisterRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $getters = [
+        'external_reference' => 'getExternalReference',
         'platform' => 'getPlatform',
         'gross_amount_cents' => 'getGrossAmountCents',
         'fee_cents' => 'getFeeCents',
@@ -318,6 +324,7 @@ class SaleRegisterRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('external_reference', $data ?? [], null);
         $this->setIfExists('platform', $data ?? [], null);
         $this->setIfExists('gross_amount_cents', $data ?? [], null);
         $this->setIfExists('fee_cents', $data ?? [], null);
@@ -356,6 +363,10 @@ class SaleRegisterRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        if (!is_null($this->container['external_reference']) && (mb_strlen($this->container['external_reference']) > 255)) {
+            $invalidProperties[] = "invalid value for 'external_reference', the character length must be smaller than or equal to 255.";
+        }
 
         if ($this->container['platform'] === null) {
             $invalidProperties[] = "'platform' can't be null";
@@ -432,6 +443,44 @@ class SaleRegisterRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets external_reference
+     *
+     * @return string|null
+     */
+    public function getExternalReference()
+    {
+        return $this->container['external_reference'];
+    }
+
+    /**
+     * Sets external_reference
+     *
+     * @param string|null $external_reference external_reference
+     *
+     * @return self
+     */
+    public function setExternalReference($external_reference)
+    {
+        if (is_null($external_reference)) {
+            array_push($this->openAPINullablesSetToNull, 'external_reference');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('external_reference', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($external_reference) && (mb_strlen($external_reference) > 255)) {
+            throw new \InvalidArgumentException('invalid length for $external_reference when calling SaleRegisterRequest., must be smaller than or equal to 255.');
+        }
+
+        $this->container['external_reference'] = $external_reference;
+
+        return $this;
+    }
 
     /**
      * Gets platform

@@ -531,3 +531,5 @@ class BankStatementLineCreateTransactionRequest implements ModelInterface, Array
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
+
+

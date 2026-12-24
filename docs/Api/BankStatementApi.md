@@ -6,7 +6,7 @@ All URIs are relative to http://book2000.ootw.development/api, except if the ope
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**bankStatementStore()**](BankStatementApi.md#bankStatementStore) | **POST** /bank-statements |  |
+| [**bankStatementStore()**](BankStatementApi.md#bankStatementStore) | **POST** /bank-statements | Import a CAMT file and return the metadata for each statement in the file |
 
 
 ## `bankStatementStore()`
@@ -15,7 +15,7 @@ All URIs are relative to http://book2000.ootw.development/api, except if the ope
 bankStatementStore($name, $xml_file): \Book2000\ApiClient\Model\BankStatementStore200Response
 ```
 
-
+Import a CAMT file and return the metadata for each statement in the file
 
 ### Example
 

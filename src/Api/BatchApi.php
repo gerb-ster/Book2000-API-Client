@@ -128,7 +128,7 @@ class BatchApi
     /**
      * Operation batchRegister
      *
-     * Register a batch
+     * Book a bulk purchase and return its transaction ID
      *
      * @param  \Book2000\ApiClient\Model\BatchRegisterRequest $batch_register_request batch_register_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['batchRegister'] to see the possible values for this operation
@@ -146,7 +146,7 @@ class BatchApi
     /**
      * Operation batchRegisterWithHttpInfo
      *
-     * Register a batch
+     * Book a bulk purchase and return its transaction ID
      *
      * @param  \Book2000\ApiClient\Model\BatchRegisterRequest $batch_register_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['batchRegister'] to see the possible values for this operation
@@ -274,7 +274,7 @@ class BatchApi
     /**
      * Operation batchRegisterAsync
      *
-     * Register a batch
+     * Book a bulk purchase and return its transaction ID
      *
      * @param  \Book2000\ApiClient\Model\BatchRegisterRequest $batch_register_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['batchRegister'] to see the possible values for this operation
@@ -295,7 +295,7 @@ class BatchApi
     /**
      * Operation batchRegisterAsyncWithHttpInfo
      *
-     * Register a batch
+     * Book a bulk purchase and return its transaction ID
      *
      * @param  \Book2000\ApiClient\Model\BatchRegisterRequest $batch_register_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['batchRegister'] to see the possible values for this operation

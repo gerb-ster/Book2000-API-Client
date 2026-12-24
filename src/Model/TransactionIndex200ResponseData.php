@@ -57,7 +57,7 @@ class TransactionIndex200ResponseData implements ModelInterface, ArrayAccess, \J
      * @var string[]
      */
     protected static $openAPITypes = [
-        'items' => 'mixed[]',
+        'items' => '\Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsInner[]',
         'page' => 'int',
         'per_page' => 'int',
         'total' => 'int',
@@ -335,7 +335,7 @@ class TransactionIndex200ResponseData implements ModelInterface, ArrayAccess, \J
     /**
      * Gets items
      *
-     * @return mixed[]
+     * @return \Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsInner[]
      */
     public function getItems()
     {
@@ -345,7 +345,7 @@ class TransactionIndex200ResponseData implements ModelInterface, ArrayAccess, \J
     /**
      * Sets items
      *
-     * @param mixed[] $items items
+     * @param \Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsInner[] $items items
      *
      * @return self
      */

@@ -128,6 +128,8 @@ class BalanceApi
     /**
      * Operation balanceAudit
      *
+     * Return the global balance check and transactions with nonzero journal totals
+     *
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['balanceAudit'] to see the possible values for this operation
      *
      * @throws \Book2000\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
@@ -142,6 +144,8 @@ class BalanceApi
 
     /**
      * Operation balanceAuditWithHttpInfo
+     *
+     * Return the global balance check and transactions with nonzero journal totals
      *
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['balanceAudit'] to see the possible values for this operation
      *
@@ -240,6 +244,8 @@ class BalanceApi
     /**
      * Operation balanceAuditAsync
      *
+     * Return the global balance check and transactions with nonzero journal totals
+     *
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['balanceAudit'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -257,6 +263,8 @@ class BalanceApi
 
     /**
      * Operation balanceAuditAsyncWithHttpInfo
+     *
+     * Return the global balance check and transactions with nonzero journal totals
      *
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['balanceAudit'] to see the possible values for this operation
      *

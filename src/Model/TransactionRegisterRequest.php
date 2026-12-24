@@ -35,7 +35,7 @@ use \Book2000\ApiClient\ObjectSerializer;
  * TransactionRegisterRequest Class Doc Comment
  *
  * @category Class
- * @description Class TransactionRegisterRequest
+ * @description Validate a manual booking with signed journal entries and optional invoice data.
  * @package  Book2000\ApiClient
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -58,6 +58,7 @@ class TransactionRegisterRequest implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $openAPITypes = [
+        'external_reference' => 'string',
         'title' => 'string',
         'description' => 'string',
         'booking_date' => '\DateTime',
@@ -73,6 +74,7 @@ class TransactionRegisterRequest implements ModelInterface, ArrayAccess, \JsonSe
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'external_reference' => null,
         'title' => null,
         'description' => null,
         'booking_date' => 'date-time',
@@ -86,6 +88,7 @@ class TransactionRegisterRequest implements ModelInterface, ArrayAccess, \JsonSe
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'external_reference' => true,
         'title' => false,
         'description' => true,
         'booking_date' => false,
@@ -179,6 +182,7 @@ class TransactionRegisterRequest implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $attributeMap = [
+        'external_reference' => 'external_reference',
         'title' => 'title',
         'description' => 'description',
         'booking_date' => 'booking_date',
@@ -192,6 +196,7 @@ class TransactionRegisterRequest implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $setters = [
+        'external_reference' => 'setExternalReference',
         'title' => 'setTitle',
         'description' => 'setDescription',
         'booking_date' => 'setBookingDate',
@@ -205,6 +210,7 @@ class TransactionRegisterRequest implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $getters = [
+        'external_reference' => 'getExternalReference',
         'title' => 'getTitle',
         'description' => 'getDescription',
         'booking_date' => 'getBookingDate',
@@ -269,6 +275,7 @@ class TransactionRegisterRequest implements ModelInterface, ArrayAccess, \JsonSe
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('external_reference', $data ?? [], null);
         $this->setIfExists('title', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('booking_date', $data ?? [], null);
@@ -302,6 +309,10 @@ class TransactionRegisterRequest implements ModelInterface, ArrayAccess, \JsonSe
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        if (!is_null($this->container['external_reference']) && (mb_strlen($this->container['external_reference']) > 255)) {
+            $invalidProperties[] = "invalid value for 'external_reference', the character length must be smaller than or equal to 255.";
+        }
 
         if ($this->container['title'] === null) {
             $invalidProperties[] = "'title' can't be null";
@@ -341,6 +352,44 @@ class TransactionRegisterRequest implements ModelInterface, ArrayAccess, \JsonSe
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets external_reference
+     *
+     * @return string|null
+     */
+    public function getExternalReference()
+    {
+        return $this->container['external_reference'];
+    }
+
+    /**
+     * Sets external_reference
+     *
+     * @param string|null $external_reference external_reference
+     *
+     * @return self
+     */
+    public function setExternalReference($external_reference)
+    {
+        if (is_null($external_reference)) {
+            array_push($this->openAPINullablesSetToNull, 'external_reference');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('external_reference', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($external_reference) && (mb_strlen($external_reference) > 255)) {
+            throw new \InvalidArgumentException('invalid length for $external_reference when calling TransactionRegisterRequest., must be smaller than or equal to 255.');
+        }
+
+        $this->container['external_reference'] = $external_reference;
+
+        return $this;
+    }
 
     /**
      * Gets title

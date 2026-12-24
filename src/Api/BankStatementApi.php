@@ -128,6 +128,8 @@ class BankStatementApi
     /**
      * Operation bankStatementStore
      *
+     * Import a CAMT file and return the metadata for each statement in the file
+     *
      * @param  string $name name (required)
      * @param  \SplFileObject $xml_file xml_file (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementStore'] to see the possible values for this operation
@@ -144,6 +146,8 @@ class BankStatementApi
 
     /**
      * Operation bankStatementStoreWithHttpInfo
+     *
+     * Import a CAMT file and return the metadata for each statement in the file
      *
      * @param  string $name (required)
      * @param  \SplFileObject $xml_file (required)
@@ -202,7 +206,7 @@ class BankStatementApi
                     );
             }
 
-
+            
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
@@ -249,7 +253,7 @@ class BankStatementApi
                     $e->setResponseObject($data);
                     throw $e;
             }
-
+        
 
             throw $e;
         }
@@ -257,6 +261,8 @@ class BankStatementApi
 
     /**
      * Operation bankStatementStoreAsync
+     *
+     * Import a CAMT file and return the metadata for each statement in the file
      *
      * @param  string $name (required)
      * @param  \SplFileObject $xml_file (required)
@@ -277,6 +283,8 @@ class BankStatementApi
 
     /**
      * Operation bankStatementStoreAsyncWithHttpInfo
+     *
+     * Import a CAMT file and return the metadata for each statement in the file
      *
      * @param  string $name (required)
      * @param  \SplFileObject $xml_file (required)
@@ -359,7 +367,7 @@ class BankStatementApi
         if (strlen($name) < 1) {
             throw new \InvalidArgumentException('invalid length for "$name" when calling BankStatementApi.bankStatementStore, must be bigger than or equal to 1.');
         }
-
+        
         // verify the required parameter 'xml_file' is set
         if ($xml_file === null || (is_array($xml_file) && count($xml_file) === 0)) {
             throw new \InvalidArgumentException(

@@ -8,6 +8,6 @@ Name | Type | Description | Notes
 **number** | **string** |  |
 **amount_cents** | **int** |  |
 **vat_box** | **string** |  |
-**ledger** | [**\Book2000\ApiClient\Model\TransactionShow200ResponseDataJournalEntriesInnerLedger**](TransactionShow200ResponseDataJournalEntriesInnerLedger.md) |  |
+**ledger** | [**\Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsInnerJournalEntriesInnerLedger**](TransactionIndex200ResponseDataItemsInnerJournalEntriesInnerLedger.md) |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

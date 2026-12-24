@@ -637,3 +637,5 @@ class BankStatementStore200ResponseDataInner implements ModelInterface, ArrayAcc
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
+
+

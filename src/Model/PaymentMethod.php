@@ -33,6 +33,7 @@ use \Book2000\ApiClient\ObjectSerializer;
  * PaymentMethod Class Doc Comment
  *
  * @category Class
+ * @description Payment methods used to select a bank, cash or creditor ledger.
  * @package  Book2000\ApiClient
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**external_reference** | **string** |  | [optional]
 **credit_number** | **string** |  |
 **order_number** | **string** |  |
 **date** | **\DateTime** |  |

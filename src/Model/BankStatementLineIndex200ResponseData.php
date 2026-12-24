@@ -57,7 +57,7 @@ class BankStatementLineIndex200ResponseData implements ModelInterface, ArrayAcce
      * @var string[]
      */
     protected static $openAPITypes = [
-        'items' => '\Book2000\ApiClient\Model\BankStatementLineIndex200ResponseDataItemsInner[]',
+        'items' => '\Book2000\ApiClient\Model\BankStatementLineBulkChangeStatus200ResponseDataInner[]',
         'page' => 'int',
         'per_page' => 'int',
         'total' => 'int',
@@ -335,7 +335,7 @@ class BankStatementLineIndex200ResponseData implements ModelInterface, ArrayAcce
     /**
      * Gets items
      *
-     * @return \Book2000\ApiClient\Model\BankStatementLineIndex200ResponseDataItemsInner[]
+     * @return \Book2000\ApiClient\Model\BankStatementLineBulkChangeStatus200ResponseDataInner[]
      */
     public function getItems()
     {
@@ -345,7 +345,7 @@ class BankStatementLineIndex200ResponseData implements ModelInterface, ArrayAcce
     /**
      * Sets items
      *
-     * @param \Book2000\ApiClient\Model\BankStatementLineIndex200ResponseDataItemsInner[] $items items
+     * @param \Book2000\ApiClient\Model\BankStatementLineBulkChangeStatus200ResponseDataInner[] $items items
      *
      * @return self
      */
@@ -556,3 +556,5 @@ class BankStatementLineIndex200ResponseData implements ModelInterface, ArrayAcce
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
+
+

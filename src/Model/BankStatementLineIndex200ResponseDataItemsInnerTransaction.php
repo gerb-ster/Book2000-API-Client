@@ -445,3 +445,5 @@ class BankStatementLineIndex200ResponseDataItemsInnerTransaction implements Mode
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
+
+

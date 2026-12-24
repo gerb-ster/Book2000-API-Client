@@ -35,7 +35,7 @@ use \Book2000\ApiClient\ObjectSerializer;
  * SaleReturnRequest Class Doc Comment
  *
  * @category Class
- * @description Class RegisterRequest
+ * @description Validate a platform credit note and any refunded platform fee in cents.
  * @package  Book2000\ApiClient
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -58,6 +58,7 @@ class SaleReturnRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @var string[]
      */
     protected static $openAPITypes = [
+        'external_reference' => 'string',
         'credit_number' => 'string',
         'order_number' => 'string',
         'date' => '\DateTime',
@@ -79,6 +80,7 @@ class SaleReturnRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'external_reference' => null,
         'credit_number' => null,
         'order_number' => null,
         'date' => 'date-time',
@@ -98,6 +100,7 @@ class SaleReturnRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'external_reference' => true,
         'credit_number' => false,
         'order_number' => false,
         'date' => false,
@@ -197,6 +200,7 @@ class SaleReturnRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @var string[]
      */
     protected static $attributeMap = [
+        'external_reference' => 'external_reference',
         'credit_number' => 'credit_number',
         'order_number' => 'order_number',
         'date' => 'date',
@@ -216,6 +220,7 @@ class SaleReturnRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @var string[]
      */
     protected static $setters = [
+        'external_reference' => 'setExternalReference',
         'credit_number' => 'setCreditNumber',
         'order_number' => 'setOrderNumber',
         'date' => 'setDate',
@@ -235,6 +240,7 @@ class SaleReturnRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @var string[]
      */
     protected static $getters = [
+        'external_reference' => 'getExternalReference',
         'credit_number' => 'getCreditNumber',
         'order_number' => 'getOrderNumber',
         'date' => 'getDate',
@@ -322,6 +328,7 @@ class SaleReturnRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('external_reference', $data ?? [], null);
         $this->setIfExists('credit_number', $data ?? [], null);
         $this->setIfExists('order_number', $data ?? [], null);
         $this->setIfExists('date', $data ?? [], null);
@@ -361,6 +368,10 @@ class SaleReturnRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        if (!is_null($this->container['external_reference']) && (mb_strlen($this->container['external_reference']) > 255)) {
+            $invalidProperties[] = "invalid value for 'external_reference', the character length must be smaller than or equal to 255.";
+        }
 
         if ($this->container['credit_number'] === null) {
             $invalidProperties[] = "'credit_number' can't be null";
@@ -438,6 +449,44 @@ class SaleReturnRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets external_reference
+     *
+     * @return string|null
+     */
+    public function getExternalReference()
+    {
+        return $this->container['external_reference'];
+    }
+
+    /**
+     * Sets external_reference
+     *
+     * @param string|null $external_reference external_reference
+     *
+     * @return self
+     */
+    public function setExternalReference($external_reference)
+    {
+        if (is_null($external_reference)) {
+            array_push($this->openAPINullablesSetToNull, 'external_reference');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('external_reference', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($external_reference) && (mb_strlen($external_reference) > 255)) {
+            throw new \InvalidArgumentException('invalid length for $external_reference when calling SaleReturnRequest., must be smaller than or equal to 255.');
+        }
+
+        $this->container['external_reference'] = $external_reference;
+
+        return $this;
+    }
 
     /**
      * Gets credit_number

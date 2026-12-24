@@ -6,7 +6,7 @@ All URIs are relative to http://book2000.ootw.development/api, except if the ope
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**batchRegister()**](BatchApi.md#batchRegister) | **POST** /batches/register | Register a batch |
+| [**batchRegister()**](BatchApi.md#batchRegister) | **POST** /batches/register | Book a bulk purchase and return its transaction ID |
 
 
 ## `batchRegister()`
@@ -15,7 +15,7 @@ All URIs are relative to http://book2000.ootw.development/api, except if the ope
 batchRegister($batch_register_request): \Book2000\ApiClient\Model\BatchRegister200Response
 ```
 
-Register a batch
+Book a bulk purchase and return its transaction ID
 
 ### Example
 

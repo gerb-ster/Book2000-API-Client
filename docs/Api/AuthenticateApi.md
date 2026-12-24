@@ -6,8 +6,8 @@ All URIs are relative to http://book2000.ootw.development/api, except if the ope
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**authenticateLogin()**](AuthenticateApi.md#authenticateLogin) | **POST** /auth/login |  |
-| [**authenticateLogout()**](AuthenticateApi.md#authenticateLogout) | **GET** /auth/logout |  |
+| [**authenticateLogin()**](AuthenticateApi.md#authenticateLogin) | **POST** /auth/login | Validate the supplied credentials and return a Sanctum token on success |
+| [**authenticateLogout()**](AuthenticateApi.md#authenticateLogout) | **GET** /auth/logout | Log out through the current authentication guard |
 
 
 ## `authenticateLogin()`
@@ -16,7 +16,7 @@ All URIs are relative to http://book2000.ootw.development/api, except if the ope
 authenticateLogin($login_request): \Book2000\ApiClient\Model\AuthenticateLogin200Response
 ```
 
-
+Validate the supplied credentials and return a Sanctum token on success
 
 ### Example
 
@@ -70,7 +70,7 @@ No authorization required
 authenticateLogout(): object
 ```
 
-
+Log out through the current authentication guard
 
 ### Example
 

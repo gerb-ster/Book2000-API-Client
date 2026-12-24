@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **uuid** | **string** |  |
 **number** | **string** |  |
+**external_reference** | **string** |  |
 **title** | **string** |  |
 **description** | **string** |  |
 **booking_date** | **string** |  |

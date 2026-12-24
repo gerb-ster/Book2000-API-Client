@@ -6,7 +6,7 @@ All URIs are relative to http://book2000.ootw.development/api, except if the ope
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**balanceAudit()**](BalanceApi.md#balanceAudit) | **POST** /balance/audit |  |
+| [**balanceAudit()**](BalanceApi.md#balanceAudit) | **POST** /balance/audit | Return the global balance check and transactions with nonzero journal totals |
 
 
 ## `balanceAudit()`
@@ -15,7 +15,7 @@ All URIs are relative to http://book2000.ootw.development/api, except if the ope
 balanceAudit(): \Book2000\ApiClient\Model\BalanceAudit200Response
 ```
 
-
+Return the global balance check and transactions with nonzero journal totals
 
 ### Example
 

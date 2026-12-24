@@ -33,6 +33,7 @@ use \Book2000\ApiClient\ObjectSerializer;
  * BankStatementLineStatus Class Doc Comment
  *
  * @category Class
+ * @description Worklist status for an imported bank line.
  * @package  Book2000\ApiClient
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -61,3 +62,5 @@ class BankStatementLineStatus
         ];
     }
 }
+
+

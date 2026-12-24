@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**items** | **mixed[]** |  |
+**items** | [**\Book2000\ApiClient\Model\TransactionIndex200ResponseDataItemsInner[]**](TransactionIndex200ResponseDataItemsInner.md) |  |
 **page** | **int** |  |
 **per_page** | **int** |  |
 **total** | **int** |  |

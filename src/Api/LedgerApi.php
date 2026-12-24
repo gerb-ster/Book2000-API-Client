@@ -128,7 +128,7 @@ class LedgerApi
     /**
      * Operation ledgerIndex
      *
-     * List active ledger accounts, optionally filtered by a search term and ledger type
+     * List active ledgers by code, with optional search, type and category filters
      *
      * @param  string|null $search search (optional)
      * @param  \Book2000ApiClientModelLedgerType|null $type type (optional)
@@ -148,7 +148,7 @@ class LedgerApi
     /**
      * Operation ledgerIndexWithHttpInfo
      *
-     * List active ledger accounts, optionally filtered by a search term and ledger type
+     * List active ledgers by code, with optional search, type and category filters
      *
      * @param  string|null $search (optional)
      * @param  \Book2000ApiClientModelLedgerType|null $type (optional)
@@ -264,7 +264,7 @@ class LedgerApi
     /**
      * Operation ledgerIndexAsync
      *
-     * List active ledger accounts, optionally filtered by a search term and ledger type
+     * List active ledgers by code, with optional search, type and category filters
      *
      * @param  string|null $search (optional)
      * @param  \Book2000ApiClientModelLedgerType|null $type (optional)
@@ -287,7 +287,7 @@ class LedgerApi
     /**
      * Operation ledgerIndexAsyncWithHttpInfo
      *
-     * List active ledger accounts, optionally filtered by a search term and ledger type
+     * List active ledgers by code, with optional search, type and category filters
      *
      * @param  string|null $search (optional)
      * @param  \Book2000ApiClientModelLedgerType|null $type (optional)

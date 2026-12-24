@@ -33,6 +33,7 @@ use \Book2000\ApiClient\ObjectSerializer;
  * LedgerCategory Class Doc Comment
  *
  * @category Class
+ * @description Statement on which a ledger is reported.
  * @package  Book2000\ApiClient
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

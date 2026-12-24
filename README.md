@@ -65,31 +65,32 @@ try {
 
 ```
 
-## Bank lines for a transaction
-
-Pass the transaction UUID to `BankStatementLineApi::bankStatementLineIndex(transaction_uuid: $transactionUuid)`. The method returns one page. See the [example for retrieving every page](docs/Api/BankStatementLineApi.md#bankstatementlineindex).
-
 ## API Endpoints
 
 All URIs are relative to *http://book2000.ootw.development/api*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
-*AuthenticateApi* | [**authenticateLogin**](docs/Api/AuthenticateApi.md#authenticatelogin) | **POST** /auth/login | 
-*AuthenticateApi* | [**authenticateLogout**](docs/Api/AuthenticateApi.md#authenticatelogout) | **GET** /auth/logout | 
-*BalanceApi* | [**balanceAudit**](docs/Api/BalanceApi.md#balanceaudit) | **POST** /balance/audit | 
-*BankStatementApi* | [**bankStatementStore**](docs/Api/BankStatementApi.md#bankstatementstore) | **POST** /bank-statements |
-*BankStatementLineApi* | [**bankStatementLineAssign**](docs/Api/BankStatementLineApi.md#bankstatementlineassign) | **PUT** /bank-statement-lines/{line}/transaction |
-*BankStatementLineApi* | [**bankStatementLineCreateTransaction**](docs/Api/BankStatementLineApi.md#bankstatementlinecreatetransaction) | **POST** /bank-statement-lines/{line}/transaction |
-*BankStatementLineApi* | [**bankStatementLineIndex**](docs/Api/BankStatementLineApi.md#bankstatementlineindex) | **GET** /bank-statement-lines |
-*BankStatementLineApi* | [**bankStatementLineShow**](docs/Api/BankStatementLineApi.md#bankstatementlineshow) | **GET** /bank-statement-lines/{line} |
-*BatchApi* | [**batchRegister**](docs/Api/BatchApi.md#batchregister) | **POST** /batches/register | Register a batch
-*LedgerApi* | [**ledgerIndex**](docs/Api/LedgerApi.md#ledgerindex) | **GET** /ledgers | List active ledger accounts, optionally filtered by a search term and ledger type
-*SalesApi* | [**salesRegister**](docs/Api/SalesApi.md#salesregister) | **POST** /sales/register | Register a sale
-*SalesApi* | [**salesReturn**](docs/Api/SalesApi.md#salesreturn) | **POST** /sales/return | 
-*TransactionApi* | [**transactionIndex**](docs/Api/TransactionApi.md#transactionindex) | **GET** /transactions | List transactions with optional filters and ordered sort rules
-*TransactionApi* | [**transactionRegister**](docs/Api/TransactionApi.md#transactionregister) | **POST** /transactions/register | Register a new transaction, its journal entries and an optional invoice
-*TransactionApi* | [**transactionShow**](docs/Api/TransactionApi.md#transactionshow) | **GET** /transactions/{transaction} | 
+*AuthenticateApi* | [**authenticateLogin**](docs/Api/AuthenticateApi.md#authenticatelogin) | **POST** /auth/login | Validate the supplied credentials and return a Sanctum token on success
+*AuthenticateApi* | [**authenticateLogout**](docs/Api/AuthenticateApi.md#authenticatelogout) | **GET** /auth/logout | Log out through the current authentication guard
+*BalanceApi* | [**balanceAudit**](docs/Api/BalanceApi.md#balanceaudit) | **POST** /balance/audit | Return the global balance check and transactions with nonzero journal totals
+*BankStatementApi* | [**bankStatementStore**](docs/Api/BankStatementApi.md#bankstatementstore) | **POST** /bank-statements | Import a CAMT file and return the metadata for each statement in the file
+*BankStatementLineApi* | [**bankStatementLineAssign**](docs/Api/BankStatementLineApi.md#bankstatementlineassign) | **PUT** /bank-statement-lines/{line}/transaction | Associate the UUID of an existing transaction and return the processed line
+*BankStatementLineApi* | [**bankStatementLineBulkChangeStatus**](docs/Api/BankStatementLineApi.md#bankstatementlinebulkchangestatus) | **PATCH** /bank-statement-lines/bulk/status | Change the status of up to 100 selected bank lines atomically
+*BankStatementLineApi* | [**bankStatementLineBulkCreateTransactions**](docs/Api/BankStatementLineApi.md#bankstatementlinebulkcreatetransactions) | **POST** /bank-statement-lines/bulk/transactions | Create a transaction for each selected bank line atomically using one template
+*BankStatementLineApi* | [**bankStatementLineCreateTransaction**](docs/Api/BankStatementLineApi.md#bankstatementlinecreatetransaction) | **POST** /bank-statement-lines/{line}/transaction | Post a new transaction using the selected template and the bank line’s amount and booking date
+*BankStatementLineApi* | [**bankStatementLineIndex**](docs/Api/BankStatementLineApi.md#bankstatementlineindex) | **GET** /bank-statement-lines | List bank lines by booking date and ID, optionally filtered by transaction UUID
+*BankStatementLineApi* | [**bankStatementLineShow**](docs/Api/BankStatementLineApi.md#bankstatementlineshow) | **GET** /bank-statement-lines/{line} | Return a bank line and its statement and transaction references
+*BatchApi* | [**batchRegister**](docs/Api/BatchApi.md#batchregister) | **POST** /batches/register | Book a bulk purchase and return its transaction ID
+*LedgerApi* | [**ledgerIndex**](docs/Api/LedgerApi.md#ledgerindex) | **GET** /ledgers | List active ledgers by code, with optional search, type and category filters
+*PurchaseObligationApi* | [**purchaseObligationPay**](docs/Api/PurchaseObligationApi.md#purchaseobligationpay) | **POST** /purchase-obligations/{obligation}/payments | Post a full or partial payment and reduce the outstanding amount
+*PurchaseObligationApi* | [**purchaseObligationShow**](docs/Api/PurchaseObligationApi.md#purchaseobligationshow) | **GET** /purchase-obligations/{obligation} | Return the original and remaining amount of an obligation
+*PurchaseObligationApi* | [**purchaseObligationStore**](docs/Api/PurchaseObligationApi.md#purchaseobligationstore) | **POST** /purchase-obligations | Book the purchase on account and record the outstanding amount
+*SalesApi* | [**salesRegister**](docs/Api/SalesApi.md#salesregister) | **POST** /sales/register | Register a sale and return the invoice identifier and number
+*SalesApi* | [**salesReturn**](docs/Api/SalesApi.md#salesreturn) | **POST** /sales/return | Register a sales return and return the credit note identifier and number
+*TransactionApi* | [**transactionIndex**](docs/Api/TransactionApi.md#transactionindex) | **GET** /transactions | List transactions with filters and pagination
+*TransactionApi* | [**transactionRegister**](docs/Api/TransactionApi.md#transactionregister) | **POST** /transactions/register | Register a transaction, its balanced journal entries and an optional invoice
+*TransactionApi* | [**transactionShow**](docs/Api/TransactionApi.md#transactionshow) | **GET** /transactions/{transaction} | Return a transaction with its journal entries and source reference
 
 ## Models
 
@@ -101,12 +102,16 @@ Class | Method | HTTP request | Description
 - [BalanceAudit200ResponseDataGlobalCheck](docs/Model/BalanceAudit200ResponseDataGlobalCheck.md)
 - [BalanceAudit200ResponseDataUnbalancedTransactionsInner](docs/Model/BalanceAudit200ResponseDataUnbalancedTransactionsInner.md)
 - [BankStatementLineAssignRequest](docs/Model/BankStatementLineAssignRequest.md)
+- [BankStatementLineBulkChangeStatus200Response](docs/Model/BankStatementLineBulkChangeStatus200Response.md)
+- [BankStatementLineBulkChangeStatus200ResponseDataInner](docs/Model/BankStatementLineBulkChangeStatus200ResponseDataInner.md)
+- [BankStatementLineBulkChangeStatus200ResponseDataInnerStatement](docs/Model/BankStatementLineBulkChangeStatus200ResponseDataInnerStatement.md)
+- [BankStatementLineBulkChangeStatus200ResponseDataInnerTransaction](docs/Model/BankStatementLineBulkChangeStatus200ResponseDataInnerTransaction.md)
+- [BankStatementLineBulkChangeStatusRequest](docs/Model/BankStatementLineBulkChangeStatusRequest.md)
+- [BankStatementLineBulkCreateTransactions409Response](docs/Model/BankStatementLineBulkCreateTransactions409Response.md)
+- [BankStatementLineBulkCreateTransactionsRequest](docs/Model/BankStatementLineBulkCreateTransactionsRequest.md)
 - [BankStatementLineCreateTransactionRequest](docs/Model/BankStatementLineCreateTransactionRequest.md)
 - [BankStatementLineIndex200Response](docs/Model/BankStatementLineIndex200Response.md)
 - [BankStatementLineIndex200ResponseData](docs/Model/BankStatementLineIndex200ResponseData.md)
-- [BankStatementLineIndex200ResponseDataItemsInner](docs/Model/BankStatementLineIndex200ResponseDataItemsInner.md)
-- [BankStatementLineIndex200ResponseDataItemsInnerStatement](docs/Model/BankStatementLineIndex200ResponseDataItemsInnerStatement.md)
-- [BankStatementLineIndex200ResponseDataItemsInnerTransaction](docs/Model/BankStatementLineIndex200ResponseDataItemsInnerTransaction.md)
 - [BankStatementLineShow200Response](docs/Model/BankStatementLineShow200Response.md)
 - [BankStatementLineStatus](docs/Model/BankStatementLineStatus.md)
 - [BankStatementStore200Response](docs/Model/BankStatementStore200Response.md)
@@ -114,7 +119,6 @@ Class | Method | HTTP request | Description
 - [BatchRegister200Response](docs/Model/BatchRegister200Response.md)
 - [BatchRegister200ResponseData](docs/Model/BatchRegister200ResponseData.md)
 - [BatchRegister500Response](docs/Model/BatchRegister500Response.md)
-- [BatchRegister500ResponseData](docs/Model/BatchRegister500ResponseData.md)
 - [BatchRegisterRequest](docs/Model/BatchRegisterRequest.md)
 - [InlineObject](docs/Model/InlineObject.md)
 - [InlineObject1](docs/Model/InlineObject1.md)
@@ -125,6 +129,13 @@ Class | Method | HTTP request | Description
 - [LoginRequest](docs/Model/LoginRequest.md)
 - [PaymentMethod](docs/Model/PaymentMethod.md)
 - [Platforms](docs/Model/Platforms.md)
+- [PurchaseObligationPayRequest](docs/Model/PurchaseObligationPayRequest.md)
+- [PurchaseObligationShow200Response](docs/Model/PurchaseObligationShow200Response.md)
+- [PurchaseObligationShow200ResponseData](docs/Model/PurchaseObligationShow200ResponseData.md)
+- [PurchaseObligationStore200Response](docs/Model/PurchaseObligationStore200Response.md)
+- [PurchaseObligationStore200ResponseData](docs/Model/PurchaseObligationStore200ResponseData.md)
+- [PurchaseObligationStore409Response](docs/Model/PurchaseObligationStore409Response.md)
+- [PurchaseObligationStoreRequest](docs/Model/PurchaseObligationStoreRequest.md)
 - [SaleRegisterRequest](docs/Model/SaleRegisterRequest.md)
 - [SaleReturnRequest](docs/Model/SaleReturnRequest.md)
 - [SalesRegister200Response](docs/Model/SalesRegister200Response.md)
@@ -134,6 +145,11 @@ Class | Method | HTTP request | Description
 - [SalesReturn500Response](docs/Model/SalesReturn500Response.md)
 - [TransactionIndex200Response](docs/Model/TransactionIndex200Response.md)
 - [TransactionIndex200ResponseData](docs/Model/TransactionIndex200ResponseData.md)
+- [TransactionIndex200ResponseDataItemsInner](docs/Model/TransactionIndex200ResponseDataItemsInner.md)
+- [TransactionIndex200ResponseDataItemsInnerInvoice](docs/Model/TransactionIndex200ResponseDataItemsInnerInvoice.md)
+- [TransactionIndex200ResponseDataItemsInnerJournalEntriesInner](docs/Model/TransactionIndex200ResponseDataItemsInnerJournalEntriesInner.md)
+- [TransactionIndex200ResponseDataItemsInnerJournalEntriesInnerLedger](docs/Model/TransactionIndex200ResponseDataItemsInnerJournalEntriesInnerLedger.md)
+- [TransactionIndexSortByParameterInner](docs/Model/TransactionIndexSortByParameterInner.md)
 - [TransactionRegister200Response](docs/Model/TransactionRegister200Response.md)
 - [TransactionRegister200ResponseData](docs/Model/TransactionRegister200ResponseData.md)
 - [TransactionRegister500Response](docs/Model/TransactionRegister500Response.md)
@@ -146,7 +162,6 @@ Class | Method | HTTP request | Description
 - [TransactionShow200Response](docs/Model/TransactionShow200Response.md)
 - [TransactionShow200ResponseData](docs/Model/TransactionShow200ResponseData.md)
 - [TransactionShow200ResponseDataJournalEntriesInner](docs/Model/TransactionShow200ResponseDataJournalEntriesInner.md)
-- [TransactionShow200ResponseDataJournalEntriesInnerLedger](docs/Model/TransactionShow200ResponseDataJournalEntriesInnerLedger.md)
 - [TransactionShow200ResponseDataSource](docs/Model/TransactionShow200ResponseDataSource.md)
 - [TransactionTemplate](docs/Model/TransactionTemplate.md)
 
@@ -175,6 +190,6 @@ vendor/bin/phpunit
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
 - API version: `1.6.2`
-    - Package version: `1.7.1`
+    - Package version: `1.7.2`
     - Generator version: `7.28.0-SNAPSHOT`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

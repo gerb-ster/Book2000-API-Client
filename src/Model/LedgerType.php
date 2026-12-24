@@ -33,6 +33,7 @@ use \Book2000\ApiClient\ObjectSerializer;
  * LedgerType Class Doc Comment
  *
  * @category Class
+ * @description Normal debit or credit balance of a ledger.
  * @package  Book2000\ApiClient
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

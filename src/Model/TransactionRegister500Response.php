@@ -59,7 +59,7 @@ class TransactionRegister500Response implements ModelInterface, ArrayAccess, \Js
     protected static $openAPITypes = [
         'success' => 'bool',
         'message' => 'string',
-        'data' => '\Book2000\ApiClient\Model\BatchRegister500ResponseData'
+        'data' => '\Book2000\ApiClient\Model\BankStatementLineBulkCreateTransactions409Response'
     ];
 
     /**
@@ -401,7 +401,7 @@ class TransactionRegister500Response implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets data
      *
-     * @return \Book2000\ApiClient\Model\BatchRegister500ResponseData
+     * @return \Book2000\ApiClient\Model\BankStatementLineBulkCreateTransactions409Response
      */
     public function getData()
     {
@@ -411,7 +411,7 @@ class TransactionRegister500Response implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets data
      *
-     * @param \Book2000\ApiClient\Model\BatchRegister500ResponseData $data data
+     * @param \Book2000\ApiClient\Model\BankStatementLineBulkCreateTransactions409Response $data data
      *
      * @return self
      */

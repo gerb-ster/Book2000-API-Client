@@ -33,6 +33,7 @@ use \Book2000\ApiClient\ObjectSerializer;
  * Platforms Class Doc Comment
  *
  * @category Class
+ * @description Sales channels accepted by the order import.
  * @package  Book2000\ApiClient
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

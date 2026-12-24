@@ -162,6 +162,29 @@ class BankStatementsClientTest extends TestCase
         ]));
     }
 
+    public function testBulkActionsSendSelectionsAndDeserializeUpdatedLines(): void
+    {
+        $line = array_replace($this->line(), ['status' => 'processed', 'transaction' => ['uuid' => self::TRANSACTION_UUID, 'number' => 'T00001']]);
+        $api = new BankStatementLineApi($this->client($this->response([$line]), $this->response([$line])), $this->configuration());
+        $status = $api->bankStatementLineBulkChangeStatus(new \Book2000\ApiClient\Model\BankStatementLineBulkChangeStatusRequest([
+            'items' => [self::LINE_UUID], 'status' => 'ignored',
+        ]));
+        $created = $api->bankStatementLineBulkCreateTransactions(new \Book2000\ApiClient\Model\BankStatementLineBulkCreateTransactionsRequest([
+            'items' => [self::LINE_UUID], 'template' => 'privateContribution',
+        ]));
+        self::assertSame(self::LINE_UUID, $status->getData()[0]->getUuid());
+        self::assertSame(self::TRANSACTION_UUID, $created->getData()[0]->getTransaction()->getUuid());
+        foreach ($this->history as $entry) {
+            self::assertSame('Bearer test-token', $entry['request']->getHeaderLine('Authorization'));
+        }
+        self::assertSame('PATCH', $this->history[0]['request']->getMethod());
+        self::assertSame('/api/bank-statement-lines/bulk/status', $this->history[0]['request']->getUri()->getPath());
+        self::assertSame(['items' => [self::LINE_UUID], 'status' => 'ignored'], json_decode((string) $this->history[0]['request']->getBody(), true));
+        self::assertSame('POST', $this->history[1]['request']->getMethod());
+        self::assertSame('/api/bank-statement-lines/bulk/transactions', $this->history[1]['request']->getUri()->getPath());
+        self::assertSame(['items' => [self::LINE_UUID], 'template' => 'privateContribution'], json_decode((string) $this->history[1]['request']->getBody(), true));
+    }
+
     private function configuration(): Configuration
     {
         return (new Configuration())->setHost('http://book2000.example/api')->setAccessToken('test-token');

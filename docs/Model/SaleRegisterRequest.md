@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**external_reference** | **string** |  | [optional]
 **platform** | [**\Book2000\ApiClient\Model\Platforms**](Platforms.md) |  |
 **gross_amount_cents** | **int** |  |
 **fee_cents** | **int** |  |

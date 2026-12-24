@@ -33,6 +33,7 @@ use \Book2000\ApiClient\ObjectSerializer;
  * TransactionTemplate Class Doc Comment
  *
  * @category Class
+ * @description Posting templates available when processing a bank line.
  * @package  Book2000\ApiClient
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -79,3 +80,5 @@ class TransactionTemplate
         ];
     }
 }
+
+

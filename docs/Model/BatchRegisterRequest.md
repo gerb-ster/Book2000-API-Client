@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**external_reference** | **string** |  | [optional]
 **description** | **string** |  |
 **total_euro** | **float** | Bijv. \&quot;Partij 100 LP&#39;s Koningsdag\&quot; |
 **purchase_date** | **\DateTime** | Bijv. 200.00 |

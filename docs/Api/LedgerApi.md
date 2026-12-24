@@ -6,7 +6,7 @@ All URIs are relative to http://book2000.ootw.development/api, except if the ope
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**ledgerIndex()**](LedgerApi.md#ledgerIndex) | **GET** /ledgers | List active ledger accounts, optionally filtered by a search term and ledger type |
+| [**ledgerIndex()**](LedgerApi.md#ledgerIndex) | **GET** /ledgers | List active ledgers by code, with optional search, type and category filters |
 
 
 ## `ledgerIndex()`
@@ -15,9 +15,7 @@ All URIs are relative to http://book2000.ootw.development/api, except if the ope
 ledgerIndex($search, $type, $category): \Book2000\ApiClient\Model\LedgerIndex200Response
 ```
 
-List active ledger accounts, optionally filtered by a search term and ledger type
-
-The search term is matched against the ledger code, name, category, and RGS code. The type filter accepts `debit` or `credit`; the category filter accepts `balance` or `profit_loss`. Results are sorted by ledger code.
+List active ledgers by code, with optional search, type and category filters
 
 ### Example
 

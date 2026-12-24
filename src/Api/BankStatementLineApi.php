@@ -77,6 +77,12 @@ class BankStatementLineApi
         'bankStatementLineAssign' => [
             'application/json',
         ],
+        'bankStatementLineBulkChangeStatus' => [
+            'application/json',
+        ],
+        'bankStatementLineBulkCreateTransactions' => [
+            'application/json',
+        ],
         'bankStatementLineCreateTransaction' => [
             'application/json',
         ],
@@ -137,13 +143,15 @@ class BankStatementLineApi
     /**
      * Operation bankStatementLineAssign
      *
+     * Associate the UUID of an existing transaction and return the processed line
+     *
      * @param  string $line The line UUID (required)
      * @param  \Book2000\ApiClient\Model\BankStatementLineAssignRequest $bank_statement_line_assign_request bank_statement_line_assign_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineAssign'] to see the possible values for this operation
      *
      * @throws \Book2000\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Book2000\ApiClient\Model\BankStatementLineShow200Response|\Book2000\ApiClient\Model\InlineObject|\Book2000\ApiClient\Model\InlineObject1|\Book2000\ApiClient\Model\InlineObject1|\Book2000\ApiClient\Model\BatchRegister500ResponseData
+     * @return \Book2000\ApiClient\Model\BankStatementLineShow200Response|\Book2000\ApiClient\Model\BankStatementLineBulkCreateTransactions409Response|\Book2000\ApiClient\Model\InlineObject|\Book2000\ApiClient\Model\InlineObject1|\Book2000\ApiClient\Model\InlineObject1
      */
     public function bankStatementLineAssign($line, $bank_statement_line_assign_request, string $contentType = self::contentTypes['bankStatementLineAssign'][0])
     {
@@ -154,13 +162,15 @@ class BankStatementLineApi
     /**
      * Operation bankStatementLineAssignWithHttpInfo
      *
+     * Associate the UUID of an existing transaction and return the processed line
+     *
      * @param  string $line The line UUID (required)
      * @param  \Book2000\ApiClient\Model\BankStatementLineAssignRequest $bank_statement_line_assign_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineAssign'] to see the possible values for this operation
      *
      * @throws \Book2000\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Book2000\ApiClient\Model\BankStatementLineShow200Response|\Book2000\ApiClient\Model\InlineObject|\Book2000\ApiClient\Model\InlineObject1|\Book2000\ApiClient\Model\InlineObject1|\Book2000\ApiClient\Model\BatchRegister500ResponseData, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Book2000\ApiClient\Model\BankStatementLineShow200Response|\Book2000\ApiClient\Model\BankStatementLineBulkCreateTransactions409Response|\Book2000\ApiClient\Model\InlineObject|\Book2000\ApiClient\Model\InlineObject1|\Book2000\ApiClient\Model\InlineObject1, HTTP status code, HTTP response headers (array of strings)
      */
     public function bankStatementLineAssignWithHttpInfo($line, $bank_statement_line_assign_request, string $contentType = self::contentTypes['bankStatementLineAssign'][0])
     {
@@ -197,6 +207,12 @@ class BankStatementLineApi
                         $request,
                         $response,
                     );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Book2000\ApiClient\Model\BankStatementLineBulkCreateTransactions409Response',
+                        $request,
+                        $response,
+                    );
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Book2000\ApiClient\Model\InlineObject',
@@ -215,15 +231,9 @@ class BankStatementLineApi
                         $request,
                         $response,
                     );
-                case 409:
-                    return $this->handleResponseWithDataType(
-                        '\Book2000\ApiClient\Model\BatchRegister500ResponseData',
-                        $request,
-                        $response,
-                    );
             }
 
-
+            
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
@@ -253,6 +263,14 @@ class BankStatementLineApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Book2000\ApiClient\Model\BankStatementLineBulkCreateTransactions409Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -277,16 +295,8 @@ class BankStatementLineApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Book2000\ApiClient\Model\BatchRegister500ResponseData',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
             }
-
+        
 
             throw $e;
         }
@@ -294,6 +304,8 @@ class BankStatementLineApi
 
     /**
      * Operation bankStatementLineAssignAsync
+     *
+     * Associate the UUID of an existing transaction and return the processed line
      *
      * @param  string $line The line UUID (required)
      * @param  \Book2000\ApiClient\Model\BankStatementLineAssignRequest $bank_statement_line_assign_request (required)
@@ -314,6 +326,8 @@ class BankStatementLineApi
 
     /**
      * Operation bankStatementLineAssignAsyncWithHttpInfo
+     *
+     * Associate the UUID of an existing transaction and return the processed line
      *
      * @param  string $line The line UUID (required)
      * @param  \Book2000\ApiClient\Model\BankStatementLineAssignRequest $bank_statement_line_assign_request (required)
@@ -491,7 +505,655 @@ class BankStatementLineApi
     }
 
     /**
+     * Operation bankStatementLineBulkChangeStatus
+     *
+     * Change the status of up to 100 selected bank lines atomically
+     *
+     * @param  \Book2000\ApiClient\Model\BankStatementLineBulkChangeStatusRequest $bank_statement_line_bulk_change_status_request bank_statement_line_bulk_change_status_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineBulkChangeStatus'] to see the possible values for this operation
+     *
+     * @throws \Book2000\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Book2000\ApiClient\Model\BankStatementLineBulkChangeStatus200Response|\Book2000\ApiClient\Model\InlineObject|\Book2000\ApiClient\Model\InlineObject1
+     */
+    public function bankStatementLineBulkChangeStatus($bank_statement_line_bulk_change_status_request, string $contentType = self::contentTypes['bankStatementLineBulkChangeStatus'][0])
+    {
+        list($response) = $this->bankStatementLineBulkChangeStatusWithHttpInfo($bank_statement_line_bulk_change_status_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation bankStatementLineBulkChangeStatusWithHttpInfo
+     *
+     * Change the status of up to 100 selected bank lines atomically
+     *
+     * @param  \Book2000\ApiClient\Model\BankStatementLineBulkChangeStatusRequest $bank_statement_line_bulk_change_status_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineBulkChangeStatus'] to see the possible values for this operation
+     *
+     * @throws \Book2000\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Book2000\ApiClient\Model\BankStatementLineBulkChangeStatus200Response|\Book2000\ApiClient\Model\InlineObject|\Book2000\ApiClient\Model\InlineObject1, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function bankStatementLineBulkChangeStatusWithHttpInfo($bank_statement_line_bulk_change_status_request, string $contentType = self::contentTypes['bankStatementLineBulkChangeStatus'][0])
+    {
+        $request = $this->bankStatementLineBulkChangeStatusRequest($bank_statement_line_bulk_change_status_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse ? $eResponse->getHeaders() : null,
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Book2000\ApiClient\Model\BankStatementLineBulkChangeStatus200Response',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Book2000\ApiClient\Model\InlineObject',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Book2000\ApiClient\Model\InlineObject1',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Book2000\ApiClient\Model\BankStatementLineBulkChangeStatus200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Book2000\ApiClient\Model\BankStatementLineBulkChangeStatus200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Book2000\ApiClient\Model\InlineObject',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Book2000\ApiClient\Model\InlineObject1',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation bankStatementLineBulkChangeStatusAsync
+     *
+     * Change the status of up to 100 selected bank lines atomically
+     *
+     * @param  \Book2000\ApiClient\Model\BankStatementLineBulkChangeStatusRequest $bank_statement_line_bulk_change_status_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineBulkChangeStatus'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function bankStatementLineBulkChangeStatusAsync($bank_statement_line_bulk_change_status_request, string $contentType = self::contentTypes['bankStatementLineBulkChangeStatus'][0])
+    {
+        return $this->bankStatementLineBulkChangeStatusAsyncWithHttpInfo($bank_statement_line_bulk_change_status_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation bankStatementLineBulkChangeStatusAsyncWithHttpInfo
+     *
+     * Change the status of up to 100 selected bank lines atomically
+     *
+     * @param  \Book2000\ApiClient\Model\BankStatementLineBulkChangeStatusRequest $bank_statement_line_bulk_change_status_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineBulkChangeStatus'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function bankStatementLineBulkChangeStatusAsyncWithHttpInfo($bank_statement_line_bulk_change_status_request, string $contentType = self::contentTypes['bankStatementLineBulkChangeStatus'][0])
+    {
+        $returnType = '\Book2000\ApiClient\Model\BankStatementLineBulkChangeStatus200Response';
+        $request = $this->bankStatementLineBulkChangeStatusRequest($bank_statement_line_bulk_change_status_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'bankStatementLineBulkChangeStatus'
+     *
+     * @param  \Book2000\ApiClient\Model\BankStatementLineBulkChangeStatusRequest $bank_statement_line_bulk_change_status_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineBulkChangeStatus'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function bankStatementLineBulkChangeStatusRequest($bank_statement_line_bulk_change_status_request, string $contentType = self::contentTypes['bankStatementLineBulkChangeStatus'][0])
+    {
+
+        // verify the required parameter 'bank_statement_line_bulk_change_status_request' is set
+        if ($bank_statement_line_bulk_change_status_request === null || (is_array($bank_statement_line_bulk_change_status_request) && count($bank_statement_line_bulk_change_status_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $bank_statement_line_bulk_change_status_request when calling bankStatementLineBulkChangeStatus'
+            );
+        }
+
+
+        $resourcePath = '/bank-statement-lines/bulk/status';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($bank_statement_line_bulk_change_status_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($bank_statement_line_bulk_change_status_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $bank_statement_line_bulk_change_status_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PATCH',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation bankStatementLineBulkCreateTransactions
+     *
+     * Create a transaction for each selected bank line atomically using one template
+     *
+     * @param  \Book2000\ApiClient\Model\BankStatementLineBulkCreateTransactionsRequest $bank_statement_line_bulk_create_transactions_request bank_statement_line_bulk_create_transactions_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineBulkCreateTransactions'] to see the possible values for this operation
+     *
+     * @throws \Book2000\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Book2000\ApiClient\Model\BankStatementLineBulkChangeStatus200Response|\Book2000\ApiClient\Model\InlineObject|\Book2000\ApiClient\Model\InlineObject1|\Book2000\ApiClient\Model\BankStatementLineBulkCreateTransactions409Response
+     */
+    public function bankStatementLineBulkCreateTransactions($bank_statement_line_bulk_create_transactions_request, string $contentType = self::contentTypes['bankStatementLineBulkCreateTransactions'][0])
+    {
+        list($response) = $this->bankStatementLineBulkCreateTransactionsWithHttpInfo($bank_statement_line_bulk_create_transactions_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation bankStatementLineBulkCreateTransactionsWithHttpInfo
+     *
+     * Create a transaction for each selected bank line atomically using one template
+     *
+     * @param  \Book2000\ApiClient\Model\BankStatementLineBulkCreateTransactionsRequest $bank_statement_line_bulk_create_transactions_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineBulkCreateTransactions'] to see the possible values for this operation
+     *
+     * @throws \Book2000\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Book2000\ApiClient\Model\BankStatementLineBulkChangeStatus200Response|\Book2000\ApiClient\Model\InlineObject|\Book2000\ApiClient\Model\InlineObject1|\Book2000\ApiClient\Model\BankStatementLineBulkCreateTransactions409Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function bankStatementLineBulkCreateTransactionsWithHttpInfo($bank_statement_line_bulk_create_transactions_request, string $contentType = self::contentTypes['bankStatementLineBulkCreateTransactions'][0])
+    {
+        $request = $this->bankStatementLineBulkCreateTransactionsRequest($bank_statement_line_bulk_create_transactions_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse ? $eResponse->getHeaders() : null,
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Book2000\ApiClient\Model\BankStatementLineBulkChangeStatus200Response',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Book2000\ApiClient\Model\InlineObject',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Book2000\ApiClient\Model\InlineObject1',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Book2000\ApiClient\Model\BankStatementLineBulkCreateTransactions409Response',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Book2000\ApiClient\Model\BankStatementLineBulkChangeStatus200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Book2000\ApiClient\Model\BankStatementLineBulkChangeStatus200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Book2000\ApiClient\Model\InlineObject',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Book2000\ApiClient\Model\InlineObject1',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Book2000\ApiClient\Model\BankStatementLineBulkCreateTransactions409Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation bankStatementLineBulkCreateTransactionsAsync
+     *
+     * Create a transaction for each selected bank line atomically using one template
+     *
+     * @param  \Book2000\ApiClient\Model\BankStatementLineBulkCreateTransactionsRequest $bank_statement_line_bulk_create_transactions_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineBulkCreateTransactions'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function bankStatementLineBulkCreateTransactionsAsync($bank_statement_line_bulk_create_transactions_request, string $contentType = self::contentTypes['bankStatementLineBulkCreateTransactions'][0])
+    {
+        return $this->bankStatementLineBulkCreateTransactionsAsyncWithHttpInfo($bank_statement_line_bulk_create_transactions_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation bankStatementLineBulkCreateTransactionsAsyncWithHttpInfo
+     *
+     * Create a transaction for each selected bank line atomically using one template
+     *
+     * @param  \Book2000\ApiClient\Model\BankStatementLineBulkCreateTransactionsRequest $bank_statement_line_bulk_create_transactions_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineBulkCreateTransactions'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function bankStatementLineBulkCreateTransactionsAsyncWithHttpInfo($bank_statement_line_bulk_create_transactions_request, string $contentType = self::contentTypes['bankStatementLineBulkCreateTransactions'][0])
+    {
+        $returnType = '\Book2000\ApiClient\Model\BankStatementLineBulkChangeStatus200Response';
+        $request = $this->bankStatementLineBulkCreateTransactionsRequest($bank_statement_line_bulk_create_transactions_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'bankStatementLineBulkCreateTransactions'
+     *
+     * @param  \Book2000\ApiClient\Model\BankStatementLineBulkCreateTransactionsRequest $bank_statement_line_bulk_create_transactions_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineBulkCreateTransactions'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function bankStatementLineBulkCreateTransactionsRequest($bank_statement_line_bulk_create_transactions_request, string $contentType = self::contentTypes['bankStatementLineBulkCreateTransactions'][0])
+    {
+
+        // verify the required parameter 'bank_statement_line_bulk_create_transactions_request' is set
+        if ($bank_statement_line_bulk_create_transactions_request === null || (is_array($bank_statement_line_bulk_create_transactions_request) && count($bank_statement_line_bulk_create_transactions_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $bank_statement_line_bulk_create_transactions_request when calling bankStatementLineBulkCreateTransactions'
+            );
+        }
+
+
+        $resourcePath = '/bank-statement-lines/bulk/transactions';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($bank_statement_line_bulk_create_transactions_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($bank_statement_line_bulk_create_transactions_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $bank_statement_line_bulk_create_transactions_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation bankStatementLineCreateTransaction
+     *
+     * Post a new transaction using the selected template and the bank line’s amount and booking date
      *
      * @param  string $line The line UUID (required)
      * @param  \Book2000\ApiClient\Model\BankStatementLineCreateTransactionRequest $bank_statement_line_create_transaction_request bank_statement_line_create_transaction_request (required)
@@ -499,7 +1161,7 @@ class BankStatementLineApi
      *
      * @throws \Book2000\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Book2000\ApiClient\Model\BankStatementLineShow200Response|\Book2000\ApiClient\Model\InlineObject|\Book2000\ApiClient\Model\InlineObject1|\Book2000\ApiClient\Model\InlineObject1|\Book2000\ApiClient\Model\BatchRegister500ResponseData
+     * @return \Book2000\ApiClient\Model\BankStatementLineShow200Response|\Book2000\ApiClient\Model\BankStatementLineBulkCreateTransactions409Response|\Book2000\ApiClient\Model\InlineObject|\Book2000\ApiClient\Model\InlineObject1|\Book2000\ApiClient\Model\InlineObject1
      */
     public function bankStatementLineCreateTransaction($line, $bank_statement_line_create_transaction_request, string $contentType = self::contentTypes['bankStatementLineCreateTransaction'][0])
     {
@@ -510,13 +1172,15 @@ class BankStatementLineApi
     /**
      * Operation bankStatementLineCreateTransactionWithHttpInfo
      *
+     * Post a new transaction using the selected template and the bank line’s amount and booking date
+     *
      * @param  string $line The line UUID (required)
      * @param  \Book2000\ApiClient\Model\BankStatementLineCreateTransactionRequest $bank_statement_line_create_transaction_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineCreateTransaction'] to see the possible values for this operation
      *
      * @throws \Book2000\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Book2000\ApiClient\Model\BankStatementLineShow200Response|\Book2000\ApiClient\Model\InlineObject|\Book2000\ApiClient\Model\InlineObject1|\Book2000\ApiClient\Model\InlineObject1|\Book2000\ApiClient\Model\BatchRegister500ResponseData, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Book2000\ApiClient\Model\BankStatementLineShow200Response|\Book2000\ApiClient\Model\BankStatementLineBulkCreateTransactions409Response|\Book2000\ApiClient\Model\InlineObject|\Book2000\ApiClient\Model\InlineObject1|\Book2000\ApiClient\Model\InlineObject1, HTTP status code, HTTP response headers (array of strings)
      */
     public function bankStatementLineCreateTransactionWithHttpInfo($line, $bank_statement_line_create_transaction_request, string $contentType = self::contentTypes['bankStatementLineCreateTransaction'][0])
     {
@@ -553,6 +1217,12 @@ class BankStatementLineApi
                         $request,
                         $response,
                     );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Book2000\ApiClient\Model\BankStatementLineBulkCreateTransactions409Response',
+                        $request,
+                        $response,
+                    );
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Book2000\ApiClient\Model\InlineObject',
@@ -571,15 +1241,9 @@ class BankStatementLineApi
                         $request,
                         $response,
                     );
-                case 409:
-                    return $this->handleResponseWithDataType(
-                        '\Book2000\ApiClient\Model\BatchRegister500ResponseData',
-                        $request,
-                        $response,
-                    );
             }
 
-
+            
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
@@ -609,6 +1273,14 @@ class BankStatementLineApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Book2000\ApiClient\Model\BankStatementLineBulkCreateTransactions409Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -633,16 +1305,8 @@ class BankStatementLineApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Book2000\ApiClient\Model\BatchRegister500ResponseData',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
             }
-
+        
 
             throw $e;
         }
@@ -650,6 +1314,8 @@ class BankStatementLineApi
 
     /**
      * Operation bankStatementLineCreateTransactionAsync
+     *
+     * Post a new transaction using the selected template and the bank line’s amount and booking date
      *
      * @param  string $line The line UUID (required)
      * @param  \Book2000\ApiClient\Model\BankStatementLineCreateTransactionRequest $bank_statement_line_create_transaction_request (required)
@@ -670,6 +1336,8 @@ class BankStatementLineApi
 
     /**
      * Operation bankStatementLineCreateTransactionAsyncWithHttpInfo
+     *
+     * Post a new transaction using the selected template and the bank line’s amount and booking date
      *
      * @param  string $line The line UUID (required)
      * @param  \Book2000\ApiClient\Model\BankStatementLineCreateTransactionRequest $bank_statement_line_create_transaction_request (required)
@@ -849,15 +1517,17 @@ class BankStatementLineApi
     /**
      * Operation bankStatementLineIndex
      *
+     * List bank lines by booking date and ID, optionally filtered by transaction UUID
+     *
      * @param  int|null $page page (optional)
      * @param  int|null $per_page per_page (optional)
      * @param  string|null $statement_uuid statement_uuid (optional)
+     * @param  string|null $transaction_uuid transaction_uuid (optional)
      * @param  \Book2000\ApiClient\Model\BankStatementLineStatus|null $status status (optional)
      * @param  \DateTime|null $date_from date_from (optional)
      * @param  \DateTime|null $date_to date_to (optional)
      * @param  string|null $search search (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineIndex'] to see the possible values for this operation
-     * @param  string|null $transaction_uuid Limit results to bank lines linked to this transaction UUID (optional)
      *
      * @throws \Book2000\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
@@ -872,15 +1542,17 @@ class BankStatementLineApi
     /**
      * Operation bankStatementLineIndexWithHttpInfo
      *
+     * List bank lines by booking date and ID, optionally filtered by transaction UUID
+     *
      * @param  int|null $page (optional)
      * @param  int|null $per_page (optional)
      * @param  string|null $statement_uuid (optional)
+     * @param  string|null $transaction_uuid (optional)
      * @param  \Book2000\ApiClient\Model\BankStatementLineStatus|null $status (optional)
      * @param  \DateTime|null $date_from (optional)
      * @param  \DateTime|null $date_to (optional)
      * @param  string|null $search (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineIndex'] to see the possible values for this operation
-     * @param  string|null $transaction_uuid Limit results to bank lines linked to this transaction UUID (optional)
      *
      * @throws \Book2000\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
@@ -935,7 +1607,7 @@ class BankStatementLineApi
                     );
             }
 
-
+            
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
@@ -982,7 +1654,7 @@ class BankStatementLineApi
                     $e->setResponseObject($data);
                     throw $e;
             }
-
+        
 
             throw $e;
         }
@@ -991,15 +1663,17 @@ class BankStatementLineApi
     /**
      * Operation bankStatementLineIndexAsync
      *
+     * List bank lines by booking date and ID, optionally filtered by transaction UUID
+     *
      * @param  int|null $page (optional)
      * @param  int|null $per_page (optional)
      * @param  string|null $statement_uuid (optional)
+     * @param  string|null $transaction_uuid (optional)
      * @param  \Book2000\ApiClient\Model\BankStatementLineStatus|null $status (optional)
      * @param  \DateTime|null $date_from (optional)
      * @param  \DateTime|null $date_to (optional)
      * @param  string|null $search (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineIndex'] to see the possible values for this operation
-     * @param  string|null $transaction_uuid Limit results to bank lines linked to this transaction UUID (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -1017,15 +1691,17 @@ class BankStatementLineApi
     /**
      * Operation bankStatementLineIndexAsyncWithHttpInfo
      *
+     * List bank lines by booking date and ID, optionally filtered by transaction UUID
+     *
      * @param  int|null $page (optional)
      * @param  int|null $per_page (optional)
      * @param  string|null $statement_uuid (optional)
+     * @param  string|null $transaction_uuid (optional)
      * @param  \Book2000\ApiClient\Model\BankStatementLineStatus|null $status (optional)
      * @param  \DateTime|null $date_from (optional)
      * @param  \DateTime|null $date_to (optional)
      * @param  string|null $search (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineIndex'] to see the possible values for this operation
-     * @param  string|null $transaction_uuid Limit results to bank lines linked to this transaction UUID (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -1085,12 +1761,12 @@ class BankStatementLineApi
      * @param  int|null $page (optional)
      * @param  int|null $per_page (optional)
      * @param  string|null $statement_uuid (optional)
+     * @param  string|null $transaction_uuid (optional)
      * @param  \Book2000\ApiClient\Model\BankStatementLineStatus|null $status (optional)
      * @param  \DateTime|null $date_from (optional)
      * @param  \DateTime|null $date_to (optional)
      * @param  string|null $search (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineIndex'] to see the possible values for this operation
-     * @param  string|null $transaction_uuid Limit results to bank lines linked to this transaction UUID (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
@@ -1101,13 +1777,14 @@ class BankStatementLineApi
         if ($page !== null && $page < 1) {
             throw new \InvalidArgumentException('invalid value for "$page" when calling BankStatementLineApi.bankStatementLineIndex, must be bigger than or equal to 1.');
         }
-
+        
         if ($per_page !== null && $per_page > 100) {
             throw new \InvalidArgumentException('invalid value for "$per_page" when calling BankStatementLineApi.bankStatementLineIndex, must be smaller than or equal to 100.');
         }
         if ($per_page !== null && $per_page < 1) {
             throw new \InvalidArgumentException('invalid value for "$per_page" when calling BankStatementLineApi.bankStatementLineIndex, must be bigger than or equal to 1.');
         }
+        
 
 
 
@@ -1116,7 +1793,7 @@ class BankStatementLineApi
         if ($search !== null && strlen($search) > 255) {
             throw new \InvalidArgumentException('invalid length for "$search" when calling BankStatementLineApi.bankStatementLineIndex, must be smaller than or equal to 255.');
         }
-
+        
 
         $resourcePath = '/bank-statement-lines';
         $formParams = [];
@@ -1154,6 +1831,15 @@ class BankStatementLineApi
         ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $transaction_uuid,
+            'transaction_uuid', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $status,
             'status', // param base name
             'BankStatementLineStatus', // openApiType
@@ -1183,15 +1869,6 @@ class BankStatementLineApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $search,
             'search', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $transaction_uuid,
-            'transaction_uuid', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
@@ -1265,6 +1942,8 @@ class BankStatementLineApi
     /**
      * Operation bankStatementLineShow
      *
+     * Return a bank line and its statement and transaction references
+     *
      * @param  string $line The line UUID (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineShow'] to see the possible values for this operation
      *
@@ -1280,6 +1959,8 @@ class BankStatementLineApi
 
     /**
      * Operation bankStatementLineShowWithHttpInfo
+     *
+     * Return a bank line and its statement and transaction references
      *
      * @param  string $line The line UUID (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineShow'] to see the possible values for this operation
@@ -1337,7 +2018,7 @@ class BankStatementLineApi
                     );
             }
 
-
+            
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
@@ -1384,7 +2065,7 @@ class BankStatementLineApi
                     $e->setResponseObject($data);
                     throw $e;
             }
-
+        
 
             throw $e;
         }
@@ -1392,6 +2073,8 @@ class BankStatementLineApi
 
     /**
      * Operation bankStatementLineShowAsync
+     *
+     * Return a bank line and its statement and transaction references
      *
      * @param  string $line The line UUID (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineShow'] to see the possible values for this operation
@@ -1411,6 +2094,8 @@ class BankStatementLineApi
 
     /**
      * Operation bankStatementLineShowAsyncWithHttpInfo
+     *
+     * Return a bank line and its statement and transaction references
      *
      * @param  string $line The line UUID (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bankStatementLineShow'] to see the possible values for this operation

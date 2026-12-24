@@ -84,7 +84,7 @@ class BalanceAudit200ResponseDataUnbalancedTransactionsInner implements ModelInt
      */
     protected static array $openAPINullables = [
         'transaction_id' => false,
-        'description' => false,
+        'description' => true,
         'booking_date' => false,
         'imbalance_euro' => false
     ];
@@ -298,8 +298,8 @@ class BalanceAudit200ResponseDataUnbalancedTransactionsInner implements ModelInt
         if ($this->container['transaction_id'] === null) {
             $invalidProperties[] = "'transaction_id' can't be null";
         }
-        if ($this->container['description'] === null) {
-            $invalidProperties[] = "'description' can't be null";
+        if ($this->container['description'] === null && !$this->isNullableSetToNull('description')) {
+            $invalidProperties[] = "'description' is required";
         }
         if ($this->container['booking_date'] === null) {
             $invalidProperties[] = "'booking_date' can't be null";
@@ -352,7 +352,7 @@ class BalanceAudit200ResponseDataUnbalancedTransactionsInner implements ModelInt
     /**
      * Gets description
      *
-     * @return string
+     * @return string|null
      */
     public function getDescription()
     {
@@ -362,14 +362,21 @@ class BalanceAudit200ResponseDataUnbalancedTransactionsInner implements ModelInt
     /**
      * Sets description
      *
-     * @param string $description description
+     * @param string|null $description description
      *
      * @return self
      */
     public function setDescription($description)
     {
         if (is_null($description)) {
-            throw new \InvalidArgumentException('non-nullable description cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'description');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('description', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['description'] = $description;
 

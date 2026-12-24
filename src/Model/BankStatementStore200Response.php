@@ -482,3 +482,5 @@ class BankStatementStore200Response implements ModelInterface, ArrayAccess, \Jso
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
+
+

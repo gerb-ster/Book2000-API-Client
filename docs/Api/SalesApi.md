@@ -6,8 +6,8 @@ All URIs are relative to http://book2000.ootw.development/api, except if the ope
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**salesRegister()**](SalesApi.md#salesRegister) | **POST** /sales/register | Register a sale |
-| [**salesReturn()**](SalesApi.md#salesReturn) | **POST** /sales/return |  |
+| [**salesRegister()**](SalesApi.md#salesRegister) | **POST** /sales/register | Register a sale and return the invoice identifier and number |
+| [**salesReturn()**](SalesApi.md#salesReturn) | **POST** /sales/return | Register a sales return and return the credit note identifier and number |
 
 
 ## `salesRegister()`
@@ -16,7 +16,7 @@ All URIs are relative to http://book2000.ootw.development/api, except if the ope
 salesRegister($sale_register_request): \Book2000\ApiClient\Model\SalesRegister200Response
 ```
 
-Register a sale
+Register a sale and return the invoice identifier and number
 
 ### Example
 
@@ -74,7 +74,7 @@ try {
 salesReturn($sale_return_request): \Book2000\ApiClient\Model\SalesReturn200Response
 ```
 
-
+Register a sales return and return the credit note identifier and number
 
 ### Example
 

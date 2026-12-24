@@ -35,7 +35,7 @@ use \Book2000\ApiClient\ObjectSerializer;
  * BatchRegisterRequest Class Doc Comment
  *
  * @category Class
- * @description Class RegisterRequest
+ * @description Validate a bulk purchase, including the total in euros and its payment method.
  * @package  Book2000\ApiClient
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -58,6 +58,7 @@ class BatchRegisterRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $openAPITypes = [
+        'external_reference' => 'string',
         'description' => 'string',
         'total_euro' => 'float',
         'purchase_date' => '\DateTime',
@@ -72,6 +73,7 @@ class BatchRegisterRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'external_reference' => null,
         'description' => null,
         'total_euro' => null,
         'purchase_date' => 'date-time',
@@ -84,6 +86,7 @@ class BatchRegisterRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'external_reference' => true,
         'description' => false,
         'total_euro' => false,
         'purchase_date' => false,
@@ -176,6 +179,7 @@ class BatchRegisterRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $attributeMap = [
+        'external_reference' => 'external_reference',
         'description' => 'description',
         'total_euro' => 'total_euro',
         'purchase_date' => 'purchase_date',
@@ -188,6 +192,7 @@ class BatchRegisterRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $setters = [
+        'external_reference' => 'setExternalReference',
         'description' => 'setDescription',
         'total_euro' => 'setTotalEuro',
         'purchase_date' => 'setPurchaseDate',
@@ -200,6 +205,7 @@ class BatchRegisterRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $getters = [
+        'external_reference' => 'getExternalReference',
         'description' => 'getDescription',
         'total_euro' => 'getTotalEuro',
         'purchase_date' => 'getPurchaseDate',
@@ -263,6 +269,7 @@ class BatchRegisterRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('external_reference', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('total_euro', $data ?? [], null);
         $this->setIfExists('purchase_date', $data ?? [], null);
@@ -295,6 +302,10 @@ class BatchRegisterRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        if (!is_null($this->container['external_reference']) && (mb_strlen($this->container['external_reference']) > 255)) {
+            $invalidProperties[] = "invalid value for 'external_reference', the character length must be smaller than or equal to 255.";
+        }
 
         if ($this->container['description'] === null) {
             $invalidProperties[] = "'description' can't be null";
@@ -330,6 +341,44 @@ class BatchRegisterRequest implements ModelInterface, ArrayAccess, \JsonSerializ
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets external_reference
+     *
+     * @return string|null
+     */
+    public function getExternalReference()
+    {
+        return $this->container['external_reference'];
+    }
+
+    /**
+     * Sets external_reference
+     *
+     * @param string|null $external_reference external_reference
+     *
+     * @return self
+     */
+    public function setExternalReference($external_reference)
+    {
+        if (is_null($external_reference)) {
+            array_push($this->openAPINullablesSetToNull, 'external_reference');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('external_reference', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($external_reference) && (mb_strlen($external_reference) > 255)) {
+            throw new \InvalidArgumentException('invalid length for $external_reference when calling BatchRegisterRequest., must be smaller than or equal to 255.');
+        }
+
+        $this->container['external_reference'] = $external_reference;
+
+        return $this;
+    }
 
     /**
      * Gets description

@@ -131,6 +131,8 @@ class AuthenticateApi
     /**
      * Operation authenticateLogin
      *
+     * Validate the supplied credentials and return a Sanctum token on success
+     *
      * @param  \Book2000\ApiClient\Model\LoginRequest $login_request login_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['authenticateLogin'] to see the possible values for this operation
      *
@@ -146,6 +148,8 @@ class AuthenticateApi
 
     /**
      * Operation authenticateLoginWithHttpInfo
+     *
+     * Validate the supplied credentials and return a Sanctum token on success
      *
      * @param  \Book2000\ApiClient\Model\LoginRequest $login_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['authenticateLogin'] to see the possible values for this operation
@@ -259,6 +263,8 @@ class AuthenticateApi
     /**
      * Operation authenticateLoginAsync
      *
+     * Validate the supplied credentials and return a Sanctum token on success
+     *
      * @param  \Book2000\ApiClient\Model\LoginRequest $login_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['authenticateLogin'] to see the possible values for this operation
      *
@@ -277,6 +283,8 @@ class AuthenticateApi
 
     /**
      * Operation authenticateLoginAsyncWithHttpInfo
+     *
+     * Validate the supplied credentials and return a Sanctum token on success
      *
      * @param  \Book2000\ApiClient\Model\LoginRequest $login_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['authenticateLogin'] to see the possible values for this operation
@@ -435,6 +443,8 @@ class AuthenticateApi
     /**
      * Operation authenticateLogout
      *
+     * Log out through the current authentication guard
+     *
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['authenticateLogout'] to see the possible values for this operation
      *
      * @throws \Book2000\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
@@ -449,6 +459,8 @@ class AuthenticateApi
 
     /**
      * Operation authenticateLogoutWithHttpInfo
+     *
+     * Log out through the current authentication guard
      *
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['authenticateLogout'] to see the possible values for this operation
      *
@@ -547,6 +559,8 @@ class AuthenticateApi
     /**
      * Operation authenticateLogoutAsync
      *
+     * Log out through the current authentication guard
+     *
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['authenticateLogout'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -564,6 +578,8 @@ class AuthenticateApi
 
     /**
      * Operation authenticateLogoutAsyncWithHttpInfo
+     *
+     * Log out through the current authentication guard
      *
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['authenticateLogout'] to see the possible values for this operation
      *

@@ -59,6 +59,7 @@ class TransactionShow200ResponseData implements ModelInterface, ArrayAccess, \Js
     protected static $openAPITypes = [
         'uuid' => 'string',
         'number' => 'string',
+        'external_reference' => 'string',
         'title' => 'string',
         'description' => 'string',
         'booking_date' => 'string',
@@ -78,6 +79,7 @@ class TransactionShow200ResponseData implements ModelInterface, ArrayAccess, \Js
     protected static $openAPIFormats = [
         'uuid' => null,
         'number' => null,
+        'external_reference' => null,
         'title' => null,
         'description' => null,
         'booking_date' => null,
@@ -95,8 +97,9 @@ class TransactionShow200ResponseData implements ModelInterface, ArrayAccess, \Js
     protected static array $openAPINullables = [
         'uuid' => false,
         'number' => false,
+        'external_reference' => true,
         'title' => false,
-        'description' => false,
+        'description' => true,
         'booking_date' => false,
         'source_type' => true,
         'source_id' => true,
@@ -192,6 +195,7 @@ class TransactionShow200ResponseData implements ModelInterface, ArrayAccess, \Js
     protected static $attributeMap = [
         'uuid' => 'uuid',
         'number' => 'number',
+        'external_reference' => 'external_reference',
         'title' => 'title',
         'description' => 'description',
         'booking_date' => 'booking_date',
@@ -209,6 +213,7 @@ class TransactionShow200ResponseData implements ModelInterface, ArrayAccess, \Js
     protected static $setters = [
         'uuid' => 'setUuid',
         'number' => 'setNumber',
+        'external_reference' => 'setExternalReference',
         'title' => 'setTitle',
         'description' => 'setDescription',
         'booking_date' => 'setBookingDate',
@@ -226,6 +231,7 @@ class TransactionShow200ResponseData implements ModelInterface, ArrayAccess, \Js
     protected static $getters = [
         'uuid' => 'getUuid',
         'number' => 'getNumber',
+        'external_reference' => 'getExternalReference',
         'title' => 'getTitle',
         'description' => 'getDescription',
         'booking_date' => 'getBookingDate',
@@ -294,6 +300,7 @@ class TransactionShow200ResponseData implements ModelInterface, ArrayAccess, \Js
     {
         $this->setIfExists('uuid', $data ?? [], null);
         $this->setIfExists('number', $data ?? [], null);
+        $this->setIfExists('external_reference', $data ?? [], null);
         $this->setIfExists('title', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('booking_date', $data ?? [], null);
@@ -336,11 +343,14 @@ class TransactionShow200ResponseData implements ModelInterface, ArrayAccess, \Js
         if ($this->container['number'] === null) {
             $invalidProperties[] = "'number' can't be null";
         }
+        if ($this->container['external_reference'] === null && !$this->isNullableSetToNull('external_reference')) {
+            $invalidProperties[] = "'external_reference' is required";
+        }
         if ($this->container['title'] === null) {
             $invalidProperties[] = "'title' can't be null";
         }
-        if ($this->container['description'] === null) {
-            $invalidProperties[] = "'description' can't be null";
+        if ($this->container['description'] === null && !$this->isNullableSetToNull('description')) {
+            $invalidProperties[] = "'description' is required";
         }
         if ($this->container['booking_date'] === null) {
             $invalidProperties[] = "'booking_date' can't be null";
@@ -427,6 +437,40 @@ class TransactionShow200ResponseData implements ModelInterface, ArrayAccess, \Js
     }
 
     /**
+     * Gets external_reference
+     *
+     * @return string|null
+     */
+    public function getExternalReference()
+    {
+        return $this->container['external_reference'];
+    }
+
+    /**
+     * Sets external_reference
+     *
+     * @param string|null $external_reference external_reference
+     *
+     * @return self
+     */
+    public function setExternalReference($external_reference)
+    {
+        if (is_null($external_reference)) {
+            array_push($this->openAPINullablesSetToNull, 'external_reference');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('external_reference', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['external_reference'] = $external_reference;
+
+        return $this;
+    }
+
+    /**
      * Gets title
      *
      * @return string
@@ -456,7 +500,7 @@ class TransactionShow200ResponseData implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets description
      *
-     * @return string
+     * @return string|null
      */
     public function getDescription()
     {
@@ -466,14 +510,21 @@ class TransactionShow200ResponseData implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets description
      *
-     * @param string $description description
+     * @param string|null $description description
      *
      * @return self
      */
     public function setDescription($description)
     {
         if (is_null($description)) {
-            throw new \InvalidArgumentException('non-nullable description cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'description');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('description', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['description'] = $description;
 

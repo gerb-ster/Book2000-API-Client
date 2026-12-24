@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**external_reference** | **string** |  | [optional]
 **title** | **string** | The financial transaction itself. |
 **description** | **string** |  | [optional]
 **booking_date** | **\DateTime** |  |
