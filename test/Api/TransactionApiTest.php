@@ -27,9 +27,13 @@
 
 namespace Book2000\ApiClient\Test\Api;
 
-use \Book2000\ApiClient\Configuration;
-use \Book2000\ApiClient\ApiException;
-use \Book2000\ApiClient\ObjectSerializer;
+use Book2000\ApiClient\Api\TransactionApi;
+use Book2000\ApiClient\Configuration;
+use GuzzleHttp\Client;
+use GuzzleHttp\Handler\MockHandler;
+use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Middleware;
+use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -71,16 +75,35 @@ class TransactionApiTest extends TestCase
     {
     }
 
-    /**
-     * Test case for transactionIndex
-     *
-     * Register a new transaction, its journal entries and an optional invoice.
-     *
-     */
-    public function testTransactionIndex()
+    public function testTransactionIndexSerializesSortRulesInOrder(): void
     {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
+        $body = '{"success":true,"data":{"items":[],"page":1,"per_page":25,"total":0,"last_page":1},"message":"api.transaction.list_success"}';
+        $handler = HandlerStack::create(new MockHandler([new Response(200, [], $body), new Response(200, [], $body)]));
+        $history = [];
+        $handler->push(Middleware::history($history));
+        $config = (new Configuration())->setHost('http://book2000.example/api');
+        $api = new TransactionApi(new Client(['handler' => $handler]), $config);
+        $sortBy = [
+            ['key' => 'booking_date', 'order' => 'asc'],
+            ['key' => 'journal_entries_count', 'order' => 'desc'],
+        ];
+
+        $api->transactionIndex(page: 1, ledger_codes: ['1200'], sortBy: $sortBy);
+        $api->transactionIndexAsync(page: 2, sortBy: $sortBy)->wait();
+
+        foreach ($history as $index => $entry) {
+            self::assertSame('/api/transactions', $entry['request']->getUri()->getPath());
+            parse_str($entry['request']->getUri()->getQuery(), $params);
+            self::assertSame((string) ($index + 1), $params['page']);
+            self::assertSame($sortBy, $params['sortBy']);
+        }
+        parse_str($history[0]['request']->getUri()->getQuery(), $params);
+        self::assertSame(['1200'], $params['ledger_codes']);
+
+        $request = $api->transactionIndexRequest(3, 10, 'text', null, null, null, 'application/json');
+        parse_str($request->getUri()->getQuery(), $params);
+        self::assertSame(['page' => '3', 'per_page' => '10', 'search' => 'text'], $params);
+        self::assertSame('application/json', $request->getHeaderLine('Content-Type'));
     }
 
     /**

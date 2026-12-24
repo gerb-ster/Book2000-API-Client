@@ -6,7 +6,7 @@ All URIs are relative to http://book2000.ootw.development/api, except if the ope
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**transactionIndex()**](TransactionApi.md#transactionIndex) | **GET** /transactions | Register a new transaction, its journal entries and an optional invoice |
+| [**transactionIndex()**](TransactionApi.md#transactionIndex) | **GET** /transactions | List transactions with optional filters and ordered sort rules |
 | [**transactionRegister()**](TransactionApi.md#transactionRegister) | **POST** /transactions/register | Register a new transaction, its journal entries and an optional invoice |
 | [**transactionShow()**](TransactionApi.md#transactionShow) | **GET** /transactions/{transaction} |  |
 
@@ -14,7 +14,7 @@ All URIs are relative to http://book2000.ootw.development/api, except if the ope
 ## `transactionIndex()`
 
 ```php
-transactionIndex($page, $per_page, $search, $date_from, $date_to, $ledger_codes): \Book2000\ApiClient\Model\TransactionIndex200Response
+transactionIndex($page, $per_page, $search, $date_from, $date_to, $ledger_codes, $contentType, $sortBy): \Book2000\ApiClient\Model\TransactionIndex200Response
 ```
 
 Register a new transaction, its journal entries and an optional invoice
@@ -41,10 +41,14 @@ $per_page = 56; // int
 $search = 'search_example'; // string
 $date_from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
 $date_to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
-$ledger_codes = array('ledger_codes_example'); // string[]
+$ledger_codes = ['1200'];
+$sortBy = [
+    ['key' => 'booking_date', 'order' => 'asc'],
+    ['key' => 'number', 'order' => 'desc'],
+];
 
 try {
-    $result = $apiInstance->transactionIndex($page, $per_page, $search, $date_from, $date_to, $ledger_codes);
+    $result = $apiInstance->transactionIndex($page, $per_page, $search, $date_from, $date_to, $ledger_codes, sortBy: $sortBy);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TransactionApi->transactionIndex: ', $e->getMessage(), PHP_EOL;
@@ -61,6 +65,8 @@ try {
 | **date_from** | **\DateTime**|  | [optional] |
 | **date_to** | **\DateTime**|  | [optional] |
 | **ledger_codes** | [**string[]**](../Model/string.md)|  | [optional] |
+| **contentType** | **string** | Request content type. Defaults to `application/json`. | [optional] |
+| **sortBy** | **array[]** | Ordered rules with `key` (`number`, `title`, `description`, `booking_date`, or `journal_entries_count`) and `order` (`asc` or `desc`). | [optional] |
 
 ### Return type
 

@@ -603,7 +603,7 @@
         "\/transactions": {
             "get": {
                 "operationId": "transaction.index",
-                "summary": "Register a new transaction, its journal entries and an optional invoice",
+                "summary": "List transactions with optional filters and ordered sort rules.",
                 "tags": [
                     "Transaction"
                 ],
@@ -667,6 +667,40 @@
                                 "type": "string"
                             }
                         }
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "key": {
+                                        "type": "string",
+                                        "enum": [
+                                            "number",
+                                            "title",
+                                            "description",
+                                            "booking_date",
+                                            "journal_entries_count"
+                                        ]
+                                    },
+                                    "order": {
+                                        "type": "string",
+                                        "enum": [
+                                            "asc",
+                                            "desc"
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "key",
+                                    "order"
+                                ]
+                            }
+                        },
+                        "x-deepObject-style": "qs"
                     }
                 ],
                 "responses": {

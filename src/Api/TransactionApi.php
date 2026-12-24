@@ -134,7 +134,7 @@ class TransactionApi
     /**
      * Operation transactionIndex
      *
-     * Register a new transaction, its journal entries and an optional invoice
+     * List transactions with optional filters and ordered sort rules
      *
      * @param  int|null $page page (optional)
      * @param  int|null $per_page per_page (optional)
@@ -143,21 +143,22 @@ class TransactionApi
      * @param  \DateTime|null $date_to date_to (optional)
      * @param  string[]|null $ledger_codes ledger_codes (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['transactionIndex'] to see the possible values for this operation
+     * @param  list<array{key: 'number'|'title'|'description'|'booking_date'|'journal_entries_count', order: 'asc'|'desc'}>|null $sortBy Sort rules in order of precedence (optional)
      *
      * @throws \Book2000\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Book2000\ApiClient\Model\TransactionIndex200Response|\Book2000\ApiClient\Model\InlineObject|\Book2000\ApiClient\Model\InlineObject1
      */
-    public function transactionIndex($page = null, $per_page = null, $search = null, $date_from = null, $date_to = null, $ledger_codes = null, string $contentType = self::contentTypes['transactionIndex'][0])
+    public function transactionIndex($page = null, $per_page = null, $search = null, $date_from = null, $date_to = null, $ledger_codes = null, string $contentType = self::contentTypes['transactionIndex'][0], ?array $sortBy = null)
     {
-        list($response) = $this->transactionIndexWithHttpInfo($page, $per_page, $search, $date_from, $date_to, $ledger_codes, $contentType);
+        list($response) = $this->transactionIndexWithHttpInfo($page, $per_page, $search, $date_from, $date_to, $ledger_codes, $contentType, $sortBy);
         return $response;
     }
 
     /**
      * Operation transactionIndexWithHttpInfo
      *
-     * Register a new transaction, its journal entries and an optional invoice
+     * List transactions with optional filters and ordered sort rules
      *
      * @param  int|null $page (optional)
      * @param  int|null $per_page (optional)
@@ -166,14 +167,15 @@ class TransactionApi
      * @param  \DateTime|null $date_to (optional)
      * @param  string[]|null $ledger_codes (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['transactionIndex'] to see the possible values for this operation
+     * @param  list<array{key: 'number'|'title'|'description'|'booking_date'|'journal_entries_count', order: 'asc'|'desc'}>|null $sortBy Sort rules in order of precedence (optional)
      *
      * @throws \Book2000\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Book2000\ApiClient\Model\TransactionIndex200Response|\Book2000\ApiClient\Model\InlineObject|\Book2000\ApiClient\Model\InlineObject1, HTTP status code, HTTP response headers (array of strings)
      */
-    public function transactionIndexWithHttpInfo($page = null, $per_page = null, $search = null, $date_from = null, $date_to = null, $ledger_codes = null, string $contentType = self::contentTypes['transactionIndex'][0])
+    public function transactionIndexWithHttpInfo($page = null, $per_page = null, $search = null, $date_from = null, $date_to = null, $ledger_codes = null, string $contentType = self::contentTypes['transactionIndex'][0], ?array $sortBy = null)
     {
-        $request = $this->transactionIndexRequest($page, $per_page, $search, $date_from, $date_to, $ledger_codes, $contentType);
+        $request = $this->transactionIndexRequest($page, $per_page, $search, $date_from, $date_to, $ledger_codes, $contentType, $sortBy);
 
         try {
             $options = $this->createHttpClientOption();
@@ -276,7 +278,7 @@ class TransactionApi
     /**
      * Operation transactionIndexAsync
      *
-     * Register a new transaction, its journal entries and an optional invoice
+     * List transactions with optional filters and ordered sort rules
      *
      * @param  int|null $page (optional)
      * @param  int|null $per_page (optional)
@@ -285,13 +287,14 @@ class TransactionApi
      * @param  \DateTime|null $date_to (optional)
      * @param  string[]|null $ledger_codes (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['transactionIndex'] to see the possible values for this operation
+     * @param  list<array{key: 'number'|'title'|'description'|'booking_date'|'journal_entries_count', order: 'asc'|'desc'}>|null $sortBy Sort rules in order of precedence (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function transactionIndexAsync($page = null, $per_page = null, $search = null, $date_from = null, $date_to = null, $ledger_codes = null, string $contentType = self::contentTypes['transactionIndex'][0])
+    public function transactionIndexAsync($page = null, $per_page = null, $search = null, $date_from = null, $date_to = null, $ledger_codes = null, string $contentType = self::contentTypes['transactionIndex'][0], ?array $sortBy = null)
     {
-        return $this->transactionIndexAsyncWithHttpInfo($page, $per_page, $search, $date_from, $date_to, $ledger_codes, $contentType)
+        return $this->transactionIndexAsyncWithHttpInfo($page, $per_page, $search, $date_from, $date_to, $ledger_codes, $contentType, $sortBy)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -302,7 +305,7 @@ class TransactionApi
     /**
      * Operation transactionIndexAsyncWithHttpInfo
      *
-     * Register a new transaction, its journal entries and an optional invoice
+     * List transactions with optional filters and ordered sort rules
      *
      * @param  int|null $page (optional)
      * @param  int|null $per_page (optional)
@@ -311,14 +314,15 @@ class TransactionApi
      * @param  \DateTime|null $date_to (optional)
      * @param  string[]|null $ledger_codes (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['transactionIndex'] to see the possible values for this operation
+     * @param  list<array{key: 'number'|'title'|'description'|'booking_date'|'journal_entries_count', order: 'asc'|'desc'}>|null $sortBy Sort rules in order of precedence (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function transactionIndexAsyncWithHttpInfo($page = null, $per_page = null, $search = null, $date_from = null, $date_to = null, $ledger_codes = null, string $contentType = self::contentTypes['transactionIndex'][0])
+    public function transactionIndexAsyncWithHttpInfo($page = null, $per_page = null, $search = null, $date_from = null, $date_to = null, $ledger_codes = null, string $contentType = self::contentTypes['transactionIndex'][0], ?array $sortBy = null)
     {
         $returnType = '\Book2000\ApiClient\Model\TransactionIndex200Response';
-        $request = $this->transactionIndexRequest($page, $per_page, $search, $date_from, $date_to, $ledger_codes, $contentType);
+        $request = $this->transactionIndexRequest($page, $per_page, $search, $date_from, $date_to, $ledger_codes, $contentType, $sortBy);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -374,11 +378,12 @@ class TransactionApi
      * @param  \DateTime|null $date_to (optional)
      * @param  string[]|null $ledger_codes (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['transactionIndex'] to see the possible values for this operation
+     * @param  list<array{key: 'number'|'title'|'description'|'booking_date'|'journal_entries_count', order: 'asc'|'desc'}>|null $sortBy Sort rules in order of precedence (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function transactionIndexRequest($page = null, $per_page = null, $search = null, $date_from = null, $date_to = null, $ledger_codes = null, string $contentType = self::contentTypes['transactionIndex'][0])
+    public function transactionIndexRequest($page = null, $per_page = null, $search = null, $date_from = null, $date_to = null, $ledger_codes = null, string $contentType = self::contentTypes['transactionIndex'][0], ?array $sortBy = null)
     {
 
         if ($page !== null && $page < 1) {
@@ -461,6 +466,15 @@ class TransactionApi
             true, // explode
             false // required
         ) ?? []);
+        // Preserve the nested query keys and the precedence of the sort rules.
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sortBy,
+            'sortBy',
+            'array',
+            'deepObject',
+            true,
+            false
+        ));
 
 
 
