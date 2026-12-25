@@ -1282,6 +1282,200 @@
                 }
             }
         },
+        "\/invoices\/{invoice}": {
+            "get": {
+                "operationId": "invoice.show",
+                "summary": "Return the invoice and its attachments with base64-encoded file contents",
+                "tags": [
+                    "Invoice"
+                ],
+                "parameters": [
+                    {
+                        "name": "invoice",
+                        "in": "path",
+                        "required": true,
+                        "description": "The invoice UUID",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application\/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "uuid": {
+                                                    "type": "string"
+                                                },
+                                                "number": {
+                                                    "type": "string"
+                                                },
+                                                "contact_id": {
+                                                    "type": "integer"
+                                                },
+                                                "type": {
+                                                    "type": "string"
+                                                },
+                                                "invoice_reference": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "source_platform": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "credit_number": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "invoice_date": {
+                                                    "type": "string",
+                                                    "format": "date-time"
+                                                },
+                                                "due_date": {
+                                                    "type": "string",
+                                                    "format": "date-time"
+                                                },
+                                                "subtotal_cents": {
+                                                    "type": "integer"
+                                                },
+                                                "vat_cents": {
+                                                    "type": "integer"
+                                                },
+                                                "total_cents": {
+                                                    "type": "integer"
+                                                },
+                                                "status": {
+                                                    "type": "string"
+                                                },
+                                                "attachments": {
+                                                    "type": "array",
+                                                    "items": {}
+                                                },
+                                                "created_by": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "updated_by": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "deleted_by": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "restored_by": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "restored_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "deleted_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ],
+                                                    "format": "date-time"
+                                                },
+                                                "created_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ],
+                                                    "format": "date-time"
+                                                },
+                                                "updated_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ],
+                                                    "format": "date-time"
+                                                },
+                                                "transaction_id": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "uuid",
+                                                "number",
+                                                "contact_id",
+                                                "type",
+                                                "invoice_reference",
+                                                "source_platform",
+                                                "credit_number",
+                                                "invoice_date",
+                                                "due_date",
+                                                "subtotal_cents",
+                                                "vat_cents",
+                                                "total_cents",
+                                                "status",
+                                                "attachments",
+                                                "created_by",
+                                                "updated_by",
+                                                "deleted_by",
+                                                "restored_by",
+                                                "restored_at",
+                                                "deleted_at",
+                                                "created_at",
+                                                "updated_at",
+                                                "transaction_id"
+                                            ]
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "api.invoice.show_success"
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "data",
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#\/components\/responses\/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#\/components\/responses\/AuthenticationException"
+                    }
+                }
+            }
+        },
         "\/ledgers": {
             "get": {
                 "operationId": "ledger.index",
@@ -2165,7 +2359,7 @@
         "\/transactions\/{transaction}": {
             "get": {
                 "operationId": "transaction.show",
-                "summary": "Return a transaction with its journal entries and source reference",
+                "summary": "Return a transaction with its invoice, journal entries and source reference",
                 "tags": [
                     "Transaction"
                 ],
@@ -2217,6 +2411,16 @@
                                                 },
                                                 "booking_date": {
                                                     "type": "string"
+                                                },
+                                                "invoice": {
+                                                    "anyOf": [
+                                                        {
+                                                            "$ref": "#\/components\/schemas\/Invoice"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ]
                                                 },
                                                 "source_type": {
                                                     "type": [
@@ -2312,6 +2516,7 @@
                                                 "title",
                                                 "description",
                                                 "booking_date",
+                                                "invoice",
                                                 "source_type",
                                                 "source_id",
                                                 "journal_entries",
@@ -2565,6 +2770,166 @@
                     "payment_method"
                 ],
                 "title": "BatchRegisterRequest"
+            },
+            "Invoice": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "uuid": {
+                        "type": "string"
+                    },
+                    "number": {
+                        "type": "string"
+                    },
+                    "contact_id": {
+                        "type": "integer"
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "invoice_reference": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "source_platform": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "credit_number": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "invoice_date": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "due_date": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "subtotal_cents": {
+                        "type": "integer"
+                    },
+                    "vat_cents": {
+                        "type": "integer"
+                    },
+                    "total_cents": {
+                        "type": "integer"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "attachments": {
+                        "type": [
+                            "array",
+                            "null"
+                        ],
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "filepath": {
+                                    "type": "string"
+                                },
+                                "filename": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "filepath",
+                                "filename"
+                            ]
+                        }
+                    },
+                    "created_by": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "updated_by": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "deleted_by": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "restored_by": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "restored_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "deleted_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "created_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "updated_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "transaction_id": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "id",
+                    "uuid",
+                    "number",
+                    "contact_id",
+                    "type",
+                    "invoice_reference",
+                    "source_platform",
+                    "credit_number",
+                    "invoice_date",
+                    "due_date",
+                    "subtotal_cents",
+                    "vat_cents",
+                    "total_cents",
+                    "status",
+                    "attachments",
+                    "created_by",
+                    "updated_by",
+                    "deleted_by",
+                    "restored_by",
+                    "restored_at",
+                    "deleted_at",
+                    "created_at",
+                    "updated_at",
+                    "transaction_id"
+                ],
+                "title": "Invoice"
             },
             "Ledger": {
                 "type": "object",

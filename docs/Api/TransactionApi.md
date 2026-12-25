@@ -8,7 +8,7 @@ All URIs are relative to http://book2000.ootw.development/api, except if the ope
 | ------------- | ------------- | ------------- |
 | [**transactionIndex()**](TransactionApi.md#transactionIndex) | **GET** /transactions | List transactions with pagination, booking-date and ledger filters, and journal-entry summaries |
 | [**transactionRegister()**](TransactionApi.md#transactionRegister) | **POST** /transactions/register | Register a transaction, its balanced journal entries and an optional invoice |
-| [**transactionShow()**](TransactionApi.md#transactionShow) | **GET** /transactions/{transaction} | Return a transaction with its journal entries and source reference |
+| [**transactionShow()**](TransactionApi.md#transactionShow) | **GET** /transactions/{transaction} | Return a transaction with its invoice, journal entries and source reference |
 
 
 ## `transactionIndex()`
@@ -145,7 +145,7 @@ try {
 transactionShow($transaction): \Book2000\ApiClient\Model\TransactionShow200Response
 ```
 
-Return a transaction with its journal entries and source reference
+Return a transaction with its invoice, journal entries and source reference
 
 ### Example
 

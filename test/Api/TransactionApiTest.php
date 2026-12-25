@@ -98,7 +98,7 @@ class TransactionApiTest extends TestCase
     /**
      * Test case for transactionShow
      *
-     * Return a transaction with its journal entries and source reference.
+     * Return a transaction with its invoice, journal entries and source reference.
      *
      */
     public function testTransactionShow()

@@ -9,6 +9,7 @@ docs/Api/BalanceApi.md
 docs/Api/BankStatementApi.md
 docs/Api/BankStatementLineApi.md
 docs/Api/BatchApi.md
+docs/Api/InvoiceApi.md
 docs/Api/LedgerApi.md
 docs/Api/PurchaseObligationApi.md
 docs/Api/SalesApi.md
@@ -39,6 +40,10 @@ docs/Model/BatchRegister500Response.md
 docs/Model/BatchRegisterRequest.md
 docs/Model/InlineObject.md
 docs/Model/InlineObject1.md
+docs/Model/Invoice.md
+docs/Model/InvoiceAttachmentsInner.md
+docs/Model/InvoiceShow200Response.md
+docs/Model/InvoiceShow200ResponseData.md
 docs/Model/Ledger.md
 docs/Model/LedgerCategory.md
 docs/Model/LedgerIndex200Response.md
@@ -91,6 +96,7 @@ src/Api/BalanceApi.php
 src/Api/BankStatementApi.php
 src/Api/BankStatementLineApi.php
 src/Api/BatchApi.php
+src/Api/InvoiceApi.php
 src/Api/LedgerApi.php
 src/Api/PurchaseObligationApi.php
 src/Api/SalesApi.php
@@ -125,6 +131,10 @@ src/Model/BatchRegister500Response.php
 src/Model/BatchRegisterRequest.php
 src/Model/InlineObject.php
 src/Model/InlineObject1.php
+src/Model/Invoice.php
+src/Model/InvoiceAttachmentsInner.php
+src/Model/InvoiceShow200Response.php
+src/Model/InvoiceShow200ResponseData.php
 src/Model/Ledger.php
 src/Model/LedgerCategory.php
 src/Model/LedgerIndex200Response.php
@@ -177,6 +187,7 @@ test/Api/BalanceApiTest.php
 test/Api/BankStatementApiTest.php
 test/Api/BankStatementLineApiTest.php
 test/Api/BatchApiTest.php
+test/Api/InvoiceApiTest.php
 test/Api/LedgerApiTest.php
 test/Api/PurchaseObligationApiTest.php
 test/Api/SalesApiTest.php
@@ -207,6 +218,10 @@ test/Model/BatchRegister500ResponseTest.php
 test/Model/BatchRegisterRequestTest.php
 test/Model/InlineObject1Test.php
 test/Model/InlineObjectTest.php
+test/Model/InvoiceAttachmentsInnerTest.php
+test/Model/InvoiceShow200ResponseDataTest.php
+test/Model/InvoiceShow200ResponseTest.php
+test/Model/InvoiceTest.php
 test/Model/LedgerCategoryTest.php
 test/Model/LedgerIndex200ResponseTest.php
 test/Model/LedgerTest.php

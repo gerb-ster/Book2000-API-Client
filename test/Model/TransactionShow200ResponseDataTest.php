@@ -134,6 +134,15 @@ class TransactionShow200ResponseDataTest extends TestCase
     }
 
     /**
+     * Test attribute "invoice"
+     */
+    public function testPropertyInvoice()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "source_type"
      */
     public function testPropertySourceType()

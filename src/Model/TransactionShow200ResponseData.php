@@ -63,6 +63,7 @@ class TransactionShow200ResponseData implements ModelInterface, ArrayAccess, \Js
         'title' => 'string',
         'description' => 'string',
         'booking_date' => 'string',
+        'invoice' => '\Book2000\ApiClient\Model\Invoice',
         'source_type' => 'string',
         'source_id' => 'int',
         'journal_entries' => '\Book2000\ApiClient\Model\TransactionShow200ResponseDataJournalEntriesInner[]',
@@ -83,6 +84,7 @@ class TransactionShow200ResponseData implements ModelInterface, ArrayAccess, \Js
         'title' => null,
         'description' => null,
         'booking_date' => null,
+        'invoice' => null,
         'source_type' => null,
         'source_id' => null,
         'journal_entries' => null,
@@ -101,6 +103,7 @@ class TransactionShow200ResponseData implements ModelInterface, ArrayAccess, \Js
         'title' => false,
         'description' => true,
         'booking_date' => false,
+        'invoice' => true,
         'source_type' => true,
         'source_id' => true,
         'journal_entries' => false,
@@ -199,6 +202,7 @@ class TransactionShow200ResponseData implements ModelInterface, ArrayAccess, \Js
         'title' => 'title',
         'description' => 'description',
         'booking_date' => 'booking_date',
+        'invoice' => 'invoice',
         'source_type' => 'source_type',
         'source_id' => 'source_id',
         'journal_entries' => 'journal_entries',
@@ -217,6 +221,7 @@ class TransactionShow200ResponseData implements ModelInterface, ArrayAccess, \Js
         'title' => 'setTitle',
         'description' => 'setDescription',
         'booking_date' => 'setBookingDate',
+        'invoice' => 'setInvoice',
         'source_type' => 'setSourceType',
         'source_id' => 'setSourceId',
         'journal_entries' => 'setJournalEntries',
@@ -235,6 +240,7 @@ class TransactionShow200ResponseData implements ModelInterface, ArrayAccess, \Js
         'title' => 'getTitle',
         'description' => 'getDescription',
         'booking_date' => 'getBookingDate',
+        'invoice' => 'getInvoice',
         'source_type' => 'getSourceType',
         'source_id' => 'getSourceId',
         'journal_entries' => 'getJournalEntries',
@@ -304,6 +310,7 @@ class TransactionShow200ResponseData implements ModelInterface, ArrayAccess, \Js
         $this->setIfExists('title', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('booking_date', $data ?? [], null);
+        $this->setIfExists('invoice', $data ?? [], null);
         $this->setIfExists('source_type', $data ?? [], null);
         $this->setIfExists('source_id', $data ?? [], null);
         $this->setIfExists('journal_entries', $data ?? [], null);
@@ -354,6 +361,9 @@ class TransactionShow200ResponseData implements ModelInterface, ArrayAccess, \Js
         }
         if ($this->container['booking_date'] === null) {
             $invalidProperties[] = "'booking_date' can't be null";
+        }
+        if ($this->container['invoice'] === null && !$this->isNullableSetToNull('invoice')) {
+            $invalidProperties[] = "'invoice' is required";
         }
         if ($this->container['source_type'] === null && !$this->isNullableSetToNull('source_type')) {
             $invalidProperties[] = "'source_type' is required";
@@ -554,6 +564,40 @@ class TransactionShow200ResponseData implements ModelInterface, ArrayAccess, \Js
             throw new \InvalidArgumentException('non-nullable booking_date cannot be null');
         }
         $this->container['booking_date'] = $booking_date;
+
+        return $this;
+    }
+
+    /**
+     * Gets invoice
+     *
+     * @return \Book2000\ApiClient\Model\Invoice|null
+     */
+    public function getInvoice()
+    {
+        return $this->container['invoice'];
+    }
+
+    /**
+     * Sets invoice
+     *
+     * @param \Book2000\ApiClient\Model\Invoice|null $invoice invoice
+     *
+     * @return self
+     */
+    public function setInvoice($invoice)
+    {
+        if (is_null($invoice)) {
+            array_push($this->openAPINullablesSetToNull, 'invoice');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('invoice', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['invoice'] = $invoice;
 
         return $this;
     }

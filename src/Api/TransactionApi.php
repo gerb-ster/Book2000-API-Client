@@ -874,7 +874,7 @@ class TransactionApi
     /**
      * Operation transactionShow
      *
-     * Return a transaction with its journal entries and source reference
+     * Return a transaction with its invoice, journal entries and source reference
      *
      * @param  string $transaction The transaction UUID (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['transactionShow'] to see the possible values for this operation
@@ -892,7 +892,7 @@ class TransactionApi
     /**
      * Operation transactionShowWithHttpInfo
      *
-     * Return a transaction with its journal entries and source reference
+     * Return a transaction with its invoice, journal entries and source reference
      *
      * @param  string $transaction The transaction UUID (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['transactionShow'] to see the possible values for this operation
@@ -1006,7 +1006,7 @@ class TransactionApi
     /**
      * Operation transactionShowAsync
      *
-     * Return a transaction with its journal entries and source reference
+     * Return a transaction with its invoice, journal entries and source reference
      *
      * @param  string $transaction The transaction UUID (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['transactionShow'] to see the possible values for this operation
@@ -1027,7 +1027,7 @@ class TransactionApi
     /**
      * Operation transactionShowAsyncWithHttpInfo
      *
-     * Return a transaction with its journal entries and source reference
+     * Return a transaction with its invoice, journal entries and source reference
      *
      * @param  string $transaction The transaction UUID (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['transactionShow'] to see the possible values for this operation
